@@ -1,11 +1,13 @@
 # Continual Learning: A Two-Loop Framework
 
-A 139-slide lecture presentation covering continual learning, meta-learning, in-context adaptation, test-time training (TTT), state-space models (SSMs), linear attention, weight-space models, curriculum learning, self-play, and recursive self-improvement (1987–2026).
+A 140-slide lecture presentation covering continual learning, meta-learning, in-context adaptation, test-time training (TTT), state-space models (SSMs), linear attention, weight-space models, curriculum learning, self-play, and recursive self-improvement (1987–2026).
 
 ## Files
 
-- **`continual_learning_presentation.pdf`** — Print-ready 139-page 16:9 widescreen PDF (`1280×720`) with vector KaTeX math typography and inline SVG diagrams.
-- **`continual_learning_presentation.html`** — Single self-contained HTML5 + CSS + inline SVG + KaTeX source file (open directly in any modern browser: `←`/`→` navigate, `G` overview grid, `N` speaker notes, `F` fullscreen).
+Slides 35–37 cover feature overlap, interference and linear probing.
+
+- **[continual_learning_presentation.pdf](continual_learning_presentation.pdf)** — Print-ready 140-page 16:9 widescreen PDF (`1280×720`) with vector KaTeX math typography and inline SVG diagrams.
+- **[continual_learning_presentation.html](continual_learning_presentation.html)** — Single HTML5 + CSS + inline SVG + KaTeX source file (open directly in any modern browser: `←`/`→` navigate, `G` overview grid, `N` speaker notes, `F` fullscreen).
 
 ---
 
