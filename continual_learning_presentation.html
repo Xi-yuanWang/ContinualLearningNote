@@ -364,6 +364,7 @@
       <div class="accent-bar" style="width:84px; margin-bottom:32px;"></div>
       <h1 class="main-title" style="font-size:62px; margin-bottom:24px;">Continual Learning</h1>
       <p class="subtitle" style="font-size:26px; line-height:1.42; max-width:920px; margin-bottom:0; color:var(--slate);">Inner Loop for Model Update and Outer Loop for Task Synthesis</p>
+    <div class="speaker-note">Ask for a show of hands. Who would approve an update if accuracy rose by five points? Leave the vote on the board. We will revisit it after measuring which tickets changed.</div>
     </section>
 
     <!-- ==================== SLIDE 02: REAL-WORLD MOTIVATION (VIVID FIGURE) ==================== -->
@@ -590,7 +591,7 @@
         <div class="cite">De Lange, M., et al. (2021). A Continual Learning Survey: Defying Forgetting in Classification Tasks. IEEE TPAMI, 44(7), 3366–3385. · Yao, S. (2025). The Second Half.</div>
         <div class="num">3</div>
       </div>
-      <div class="speaker-note">Every symbol is now concrete and visual: D_1..D_n is the arriving stream of experience, R_{1:n-1} is optional bounded replay, and D'_n is the downstream target testing retention, adaptation, and transfer.</div>
+      <div class="speaker-note">Write D1 for last month’s labeled tickets and D2 for this month’s. Ask for an example of a downstream test. Accept fresh tickets with independently checked destinations. Reserve a separate old-ticket set for measuring retention.</div>
     </section>
 
     <!-- ==================== SLIDE 04: THE TWO-LOOP FRAMEWORK ==================== -->
@@ -687,7 +688,7 @@
         <div class="cite">Müller, S., et al. (2022). Transformers Can Do Bayesian Inference (PFNs). ICLR 2022. · Dherin, B., et al. (2025). Learning without training: The implicit dynamics of in-context learning. arXiv:2507.16003. · Behrouz, A., et al. (2025). Nested Learning. NeurIPS 2025. · Silver, D., &amp; Sutton, R. S. (2025). Welcome to the Era of Experience. · Yao, S. (2025). The Second Half.</div>
         <div class="num">4</div>
       </div>
-      <div class="speaker-note">Keep the mental picture simple: the outer loop decides what to learn and how to verify it; the inner loop turns accumulated experience into better predictions along a continuous spectrum from context to parameters.</div>
+      <div class="speaker-note">Trace a single ticket through the diagram. The inner loop changes the router. The outer loop chooses which mistakes become practice and who checks the answers. Ask which loop could make a weak system look good by changing the test.</div>
     </section>
 
     <!-- ==================== SLIDE 05: COURSE STRUCTURE (MENU AFTER FRAMEWORK) ==================== -->
@@ -1057,7 +1058,7 @@
         <div class="cite">van de Ven, G. M., &amp; Tolias, A. S. (2019). Three scenarios for continual learning. arXiv:1904.07734; expanded in Nature Machine Intelligence (2022), 4, 1185–1197. · Aljundi, R., Lin, M., Goujaud, B., &amp; Bengio, Y. (2019). Gradient based sample selection for online continual learning. Advances in Neural Information Processing Systems (NeurIPS 2019).</div>
         <div class="num">10</div>
       </div>
-      <div class="speaker-note">Understanding Task-IL vs. Domain-IL vs. Class-IL immediately explains why EWC won on Permuted-MNIST/Atari yet was crushed by Experience Replay on Split-CIFAR Class-IL—they were solving different problem settings.</div>
+      <div class="speaker-note">Cover the queue label on the new ticket. Can the router ask for a task ID at prediction time? No. Adding Returns expands the answer set, so use class-incremental evaluation. A new writing style with unchanged queues would give a domain shift.</div>
     </section>
 
 <section class="slide airy">
@@ -1119,7 +1120,7 @@
         <div class="cite">Kirkpatrick, J., Pascanu, R., Rabinowitz, N., Veness, J., Desjardins, G., Rusu, A. A., Milan, K., Quan, J., Ramalho, T., Grabska-Barwinska, A., Hassabis, D., Clopath, C., Kumaran, D., &amp; Hadsell, R. (2017). Overcoming catastrophic forgetting in neural networks. Proceedings of the National Academy of Sciences (PNAS), 114(13), 3521–3526. (NeurIPS 2026 Sejnowski–Hinton Prize).</div>
         <div class="num">11</div>
       </div>
-      <div class="speaker-note">EWC is our historical anchor for modern continual learning. Notice the exact prize history: in 1983 Hinton and Sejnowski made a pact to split Nobel winnings; when Hinton won in 2024, Sejnowski declined his half and Hinton endowed the NeurIPS Sejnowski–Hinton Prize—awarded in 2026 to EWC.</div>
+      <div class="speaker-note">Draw two parameters. Give each a displacement of one and importance weights of nine and one. Which move incurs the larger quadratic penalty? The first costs nine times as much. Ask what happens when that coordinate is needed for Returns.</div>
     </section>
 
 <section class="slide airy">
@@ -1288,7 +1289,7 @@
         <div class="cite">Lopez-Paz, D., &amp; Ranzato, M. (2017). Gradient Episodic Memory for Continual Learning. NeurIPS 2017. · Chaudhry, A., et al. (2019). Efficient Lifelong Learning with A-GEM. ICLR 2019. · Rolnick, D., et al. (2019). Experience Replay for Continual Learning. NeurIPS 2019. · Buzzega, P., Boschini, M., Porrello, A., Abati, D., &amp; Calderara, S. (2020). Dark Experience for General Continual Learning (DER++). NeurIPS 2020. · Arani, E., Sarfraz, F., &amp; Zonooz, B. (2022). Learning Fast, Learning Slow (CLS-ER). ICLR 2022.</div>
         <div class="num">15</div>
       </div>
-      <div class="speaker-note">Notice DER++'s core lesson: storing the network's pre-softmax logit vector z_old alongside (x, y) costs almost zero extra bytes yet dramatically outperforms replaying hard labels alone—because logits capture full decision-boundary geometry.</div>
+      <div class="speaker-note">Sketch a buffer of ten tickets. Ask pairs which ones to keep and what label they trust. If storage is forbidden, ask what remains feasible. Old logits require additional storage that grows with the number of classes.</div>
     </section>
 
 <section class="slide airy">
@@ -2130,7 +2131,7 @@
         <div class="cite">Riemer, M., Cases, I., Ajemian, R., Liu, M., Rish, I., Tu, Y., &amp; Tesauro, G. (2019). Learning to Learn without Forgetting by Maximizing Transfer and Minimizing Interference (MER). ICLR 2019. · Javed, K., &amp; White, M. (2019). Meta-Learning Representations for Continual Learning (OML). NeurIPS 2019. · Beaulieu, S., et al. (2020). Learning to Continually Learn (ANML). ECAI 2020. · Gupta, G., Yadav, K., &amp; Paull, L. (2020). Look-ahead Meta Learning for Continual Learning (La-MAML). NeurIPS 2020.</div>
         <div class="num">35</div>
       </div>
-      <div class="speaker-note">OML learns features across task sequences. ANML learns to gate activations for each input. Sparse features can overlap, as the next example shows.</div>
+      <div class="speaker-note">Ask students to name the part that stays fixed during online prediction updates in the OML example. Then draw two sparse vectors that activate the same coordinate. Sparsity alone cannot protect the earlier prediction.</div>
     </section>
 
 <section class="slide airy">
@@ -2148,7 +2149,7 @@
         <div class="lineage-bar"><strong>Does the change help?</strong> A higher score helps an old positive example under logistic loss and hurts a negative one.</div>
       </div>
       <div class="slide-footer"><div class="cite">Worked example for a linear predictor. Related work · Javed &amp; White (2019). <a href="https://papers.nips.cc/paper/8458-meta-learning-representations-for-continual-learning.pdf">Meta-Learning Representations for Continual Learning</a>. NeurIPS.</div><div class="num">36</div></div>
-      <div class="speaker-note">Ask which two rows have equally sparse new features. The first and last each use one coordinate, yet the old prediction responds differently. Here the negative learning rate times the loss gradient equals 0.4. If the encoder also changes, its movement adds another term. OML learns the representation across training sequences so that subsequent updates can preserve earlier predictions.</div>
+      <div class="speaker-note">Draw the old feature vector horizontally. For the middle row, project the new vector onto that axis and multiply 0.6 by 0.4. The old score rises by 0.24. Ask whether this helps a negative example. Under logistic loss it hurts.</div>
     </section>
 
 <section class="slide airy">
@@ -2166,7 +2167,7 @@
         <div class="lineage-bar"><strong>Evaluation only</strong> Keep the labeled probe set and fitting budget fixed. Never feed probe updates back into the learner.</div>
       </div>
       <div class="slide-footer"><div class="cite">Davari et al. (2022). <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Davari_Probing_Representation_Forgetting_in_Supervised_and_Unsupervised_Continual_Learning_CVPR_2022_paper.pdf">Probing Representation Forgetting in Supervised and Unsupervised Continual Learning</a>. CVPR, Fig. 1 and §4.1.</div><div class="num">37</div></div>
-      <div class="speaker-note">Fit the baseline probe immediately after the old task. Compare each later probe to that baseline. The table lists possible outcomes. Stable probe accuracy allows the feature coordinates to rotate. Lower probe accuracy alone cannot establish that all information disappeared. If old labels are unavailable, this diagnostic requires a separate evaluation protocol. The next slide asks how to classify using stored examples or class means.</div>
+      <div class="speaker-note">Define a probe as a fresh linear classifier fit after freezing the encoder. Compare each probe against its own baseline using identical fitting data and budget. Ask what a rotation of the representation could do to the old classifier.</div>
     </section>
 
 <section class="slide airy">
@@ -3309,6 +3310,7 @@
         <div class="cite">Katharopoulos, A., Vyas, A., Pappas, N., &amp; Fleuret, F. (2020). Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention. ICML 2020. · Wang, K. A., Shi, J., &amp; Fox, E. B. (2025). Test-Time Regression: A Unifying Framework for Designing Sequence Models with Associative Memory. arXiv:2501.12352.</div>
         <div class="num">64</div>
       </div>
+    <div class="speaker-note">Ask what has to persist when the next ticket arrives. Separate the cost of storing a sequence from the cost of updating a fixed-size state. The router will now receive two conflicting instructions for the same key.</div>
     </section>
 
 <section class="slide airy">
@@ -3835,7 +3837,7 @@
         <div class="cite">Schlag, I., Irie, K., &amp; Schmidhuber, J. (2021). Linear Transformers Are Secretly Fast Weight Programmers. ICML 2021. · Yang, S., Wang, B., Zhang, Y., Shen, Y., &amp; Kim, Y. (2024). Parallelizing Linear Transformers with the Delta Rule over Sequence Length. NeurIPS 2024. · Yang, S., Kautz, J., &amp; Hatamizadeh, A. (2025). Gated Delta Networks: Improving Mamba2 with Delta Rule. ICLR 2025. · Peng, B., et al. (2025). RWKV-7 "Goose" with Expressive Dynamic State Evolution. arXiv:2503.14456.</div>
         <div class="num">75</div>
       </div>
-      <div class="speaker-note">Gated DeltaNet is a textbook example of how theory (online MSE SGD + forget gate) PLUS numerical linear algebra (WY Householder chunkwise parallelization) unlocked production adoption in frontier LLMs.</div>
+      <div class="speaker-note">Point to the prediction error in the delta rule. For a unit key, full write rate and no decay, the new value replaces the old one along that key. Ask what happens to an orthogonal key, then try the scalar exercise.</div>
     </section>
 
 <section class="slide airy">
@@ -4850,7 +4852,7 @@
         <div class="cite">Charakorn, R., Cetin, E., Uesaka, T., &amp; Lange, R. T. (2026). Doc-to-LoRA: Learning to Instantly Internalize Contexts. Sakana AI, arXiv:2602.15902.</div>
         <div class="num">98</div>
       </div>
-      <div class="speaker-note">Chunk rank-stacking is a thing of mathematical beauty: longer documents simply concatenate chunks along the LoRA rank axis (sum of B^(k) A^(k)), growing memory capacity dynamically with document length while keeping output matrix shape identical.</div>
+      <div class="speaker-note">Trace the path from a policy document to an adapter. Ask who records its version and removes the stale adapter. Test with the source document absent and the adapter enabled, then disabled. A new session alone need not clear loaded weights.</div>
     </section>
 
 <section class="slide airy">
@@ -5503,6 +5505,7 @@
         <div class="cite">Clune, J. (2019). AI-GAs. · Shumailov, I., et al. (2024). AI models collapse when trained on recursively generated data. Nature, 631, 755–759. · Yao, S. (2025). The Second Half. · Silver, D., &amp; Sutton, R. S. (2025). Welcome to the Era of Experience.</div>
         <div class="num">113</div>
       </div>
+    <div class="speaker-note">Ask who selected the practice tickets and who wrote the scoring rule. Separate an edit to the task distribution from an edit to the routing model. Keep the release test independent of both.</div>
     </section>
 
 <section class="slide airy">
@@ -5939,6 +5942,7 @@
         <div class="cite">Yuan, W., et al. (2024). Self-Rewarding Language Models. ICML 2024. · Wang, T., et al. (2024). Self-Taught Evaluators. Meta AI, arXiv:2408.02666. · Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., &amp; Gal, Y. (2024). AI models collapse when trained on recursively generated data. Nature, 631, 755–759.</div>
         <div class="num">123</div>
       </div>
+    <div class="speaker-note">Suppose the same system writes a return policy and grades its own answers. Ask for a mistake both steps could share. A separate reviewer can check destinations against real resolutions on unseen tickets.</div>
     </section>
 
 <section class="slide airy">
@@ -6615,7 +6619,7 @@
         <div class="cite"></div>
         <div class="num">139</div>
       </div>
-      <div class="speaker-note">This final practical matrix is designed as a cheat sheet: for every real-world continual learning problem setting, it tells you both what production teams deploy today AND which 2025–2026 research SOTA is poised to replace it next.</div>
+      <div class="speaker-note">Give pairs one minute to choose a method under a no-storage rule. Ask which state survives a restart and what evidence would make them change their choice. Keep the method matrix available as a reference.</div>
     </section>
 
 <section class="slide ultra-dense">
@@ -6647,6 +6651,81 @@
       </div>
     </section>
 
+
+    <section class="slide airy lesson-case">
+      <div class="slide-kicker">Class exercise · Support ticket routing · 1 of 5</div>
+      <h2 class="slide-title">Which queue should get this ticket?</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:29px;line-height:1.45">“I sent my headphones back last week. Why does the charge still appear on my card?”</p>
+        <table class="academic" style="font-size:21px"><thead><tr><th>When</th><th>Available queues</th><th>Routing policy</th></tr></thead>
+          <tbody><tr><td style="padding:14px 12px;">Last month</td><td style="padding:14px 12px;">Billing, Shipping</td><td style="padding:14px 12px;">Billing handled all refund questions.</td></tr><tr><td style="padding:14px 12px;">This month</td><td style="padding:14px 12px;">Billing, Shipping, Returns</td><td style="padding:14px 12px;">Returns handles refunds for returned items. Billing still handles duplicate charges.</td></tr></tbody>
+        </table>
+        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Which two tickets would you test together to catch a routing mistake?</strong></div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">141</div></div>
+      <div class="speaker-note">Take a vote before reading the policy aloud. Route this ticket to Returns. Pair it with a duplicate charge for an item the customer kept, which still belongs to Billing. The new rule changes the correct label on some tickets. Keep those apart from unchanged cases when measuring forgetting.</div>
+    </section>
+
+    <section class="slide airy lesson-case">
+      <div class="slide-kicker">Class exercise · Support ticket routing · 2 of 5</div>
+      <h2 class="slide-title">Did the update make the router better?</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:22px;line-height:1.45">Each row uses the same 100 held-out tickets before and after the update. The first two rows contain only tickets whose correct destination stayed the same.</p>
+        <table class="academic" style="font-size:21px"><thead><tr><th>Correctly routed tickets</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+          <tbody><tr><td style="padding:14px 12px;">Billing</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 90%,transparent 90%);width:21%;border-right:4px solid white">90</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 70%,transparent 70%);width:21%;border-right:4px solid white">70</td><td style="padding:14px 12px;">−20</td></tr><tr><td style="padding:14px 12px;">Shipping</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 80%,transparent 80%);width:21%;border-right:4px solid white">80</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 75%,transparent 75%);width:21%;border-right:4px solid white">75</td><td style="padding:14px 12px;">−5</td></tr><tr><td style="padding:14px 12px;">Returns under the new policy</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 0%,transparent 0%);width:21%;border-right:4px solid white">0</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 90%,transparent 90%);width:21%;border-right:4px solid white">90</td><td style="padding:14px 12px;">+90</td></tr></tbody>
+        </table>
+        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>What happened to accuracy across all 300 tickets? What happened on the 200 unchanged tickets?</strong></div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">142</div></div>
+      <div class="speaker-note">Give pairs 60 seconds. Across all tickets the score rises from 170/300 to 235/300, or 56.7% to 78.3%. On unchanged tickets it falls from 170/200 to 145/200, or 85% to 72.5%. The old router could never predict Returns. Score both versions against the new policy. This measures a drop from a baseline, which may differ from peak-to-final forgetting.</div>
+    </section>
+
+    <section class="slide airy lesson-case">
+      <div class="slide-kicker">Class exercise · Support ticket routing · 3 of 5</div>
+      <h2 class="slide-title">What survived the update?</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:22px;line-height:1.45">Test both classifiers on the same 100 Billing and 100 Shipping tickets. Give each probe the same separate training set and budget. Count any Returns prediction as an error.</p>
+        <table class="academic" style="font-size:21px"><thead><tr><th>Accuracy on unchanged tickets</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+          <tbody><tr><td style="padding:14px 12px;">Router in service</td><td style="padding:14px 12px;">85%</td><td style="padding:14px 12px;">72.5%</td><td style="padding:14px 12px;">−12.5 points</td></tr><tr><td style="padding:14px 12px;">Fresh linear probe</td><td style="padding:14px 12px;">92%</td><td style="padding:14px 12px;">91%</td><td style="padding:14px 12px;">−1 point</td></tr></tbody>
+        </table>
+        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Would you retrain the encoder first? Name a cheaper experiment and one conclusion these results cannot support.</strong></div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">143</div></div>
+      <div class="speaker-note">Ask one pair to argue for retraining and another to challenge them. Try refitting the classifier on approved training data, then test all queues on independent examples. The probe suggests much of the useful signal remains accessible. It cannot prove the encoder stayed unchanged or that a one-point gap is reliable. Check whether the probe had fewer possible outputs than the router.</div>
+    </section>
+
+    <section class="slide airy lesson-case">
+      <div class="slide-kicker">Class exercise · Support ticket routing · 4 of 5</div>
+      <h2 class="slide-title">How should memory handle a correction?</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:22px;line-height:1.45">For one refund key, let +1 mean Billing and −1 mean Returns. Memory starts at zero. The first instruction writes +1 and the correction writes −1.</p>
+        <table class="academic" style="font-size:21px"><thead><tr><th>Update rule</th><th>After the first write</th><th>After the correction</th></tr></thead>
+          <tbody><tr><td style="padding:14px 12px;">Add the incoming value</td><td style="padding:14px 12px;">0 + 1 = 1</td><td style="padding:14px 12px;">1 + (−1) = 0</td></tr><tr><td style="padding:14px 12px;">Add the prediction error</td><td style="padding:14px 12px;">0 + (1 − 0) = 1</td><td style="padding:14px 12px;">1 + (−1 − 1) = −1</td></tr></tbody>
+        </table>
+        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Repeat the correction once more. Which memory stays at the requested value? What would happen if the correction were wrong?</strong></div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">144</div></div>
+      <div class="speaker-note">Write the two final states on the board. Repeating the correction moves the additive state from zero to −1. The error update adds zero and stays at −1. A false correction also overwrites a valid rule. Ask who can authorize policy changes. This scalar example assumes one unit key, a write rate of one and no decay.</div>
+    </section>
+
+    <section class="slide airy lesson-case">
+      <div class="slide-kicker">Class exercise · Support ticket routing · 5 of 5</div>
+      <h2 class="slide-title">Would you release the new router?</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:22px;line-height:1.45">The team requires at least 80% accuracy on unchanged tickets and 85% on Returns. It also forbids retaining raw customer tickets for training.</p>
+        <table class="academic" style="font-size:21px"><thead><tr><th>Release check</th><th>Required</th><th>Updated router</th></tr></thead>
+          <tbody><tr><td style="padding:14px 12px;">Billing and Shipping combined</td><td style="padding:14px 12px;">At least 80%</td><td style="padding:14px 12px;">145 of 200</td></tr><tr><td style="padding:14px 12px;">Returns</td><td style="padding:14px 12px;">At least 85%</td><td style="padding:14px 12px;">90 of 100</td></tr></tbody>
+        </table>
+        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Give a release decision, a permitted change to the router and an independent test that could change your decision.</strong></div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">145</div></div>
+      <div class="speaker-note">Hold the release. The old queues score 72.5%, below 80%, while Returns reaches 90%. At least 15 more correct old routes would meet the threshold on this set. Try a versioned policy instruction with synthetic contrast pairs, then obtain a fresh independent audit under both thresholds. Keep raw customer text out of training.</div>
+    </section>
   </div><!-- /#deck-scaler -->
 </div><!-- /#stage -->
 
@@ -6671,11 +6750,11 @@
 <div id="controls">
   <div class="ctrl-group">
     <button class="ctrl-btn" id="btn-prev" title="Previous Slide (←)">← Prev</button>
-    <span id="slide-counter">01 / 140</span>
+    <span id="slide-counter">01 / 145</span>
     <button class="ctrl-btn" id="btn-next" title="Next Slide (→)">Next →</button>
   </div>
   <div class="ctrl-group" style="color:#94a3b8; font-size:12px;">
-    Continual Learning
+    <button id="teach" class="ctrl-btn" aria-pressed="false">Teach (T)</button>
   </div>
   <div class="ctrl-group">
     <button class="ctrl-btn" id="btn-notes" title="Toggle Speaker Notes (N)">Notes (N)</button>
@@ -6699,7 +6778,20 @@
   const overviewModal = document.getElementById('overview-modal');
   const overviewGrid = document.getElementById('overview-grid');
 
-  let idx = 0;
+
+  const lesson = [1,141,3,4,10,142,11,15,35,36,37,143,64,75,144,98,113,123,139,145].map(n=>n-1);
+  const teach=document.getElementById('teach');
+  let teaching=false, idx=0;
+  function step(delta) {
+    const k=lesson.indexOf(idx);
+    renderSlide(teaching ? lesson[Math.max(0,Math.min(lesson.length-1,k+delta))] : idx+delta);
+  }
+  function toggleLesson(){
+    teaching=!teaching;
+    renderSlide(teaching ? lesson[0] : idx);
+  }
+  teach.addEventListener('click',toggleLesson);
+  
   function pad(n) { return String(n).padStart(2, '0'); }
 
   function fitStage() {
@@ -6715,6 +6807,12 @@
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     counter.textContent = `${pad(idx + 1)} / ${pad(total)}`;
     progress.style.width = `${((idx + 1) / total) * 100}%`;
+    if (!lesson.includes(idx)) teaching=false;
+    teach.classList.toggle('active',teaching);
+    teach.setAttribute('aria-pressed',String(teaching));
+    teach.textContent=teaching ? 'Class '+(lesson.indexOf(idx)+1)+' / '+lesson.length+' · Exit (T)' : 'Teach (T)';
+    if(teaching) progress.style.width=((lesson.indexOf(idx)+1)/lesson.length*100)+'%';
+    notesDrawer.scrollTop=0;
     const noteEl = slides[idx].querySelector('.speaker-note');
     notesContent.textContent = noteEl ? noteEl.textContent.trim() : 'No speaker notes for this slide.';
     try { history.replaceState(null, '', `#slide-${idx + 1}`); } catch (e) {}
@@ -6739,8 +6837,8 @@
     cards.forEach((c, i) => c.classList.toggle('current', i === idx));
   }
 
-  document.getElementById('btn-prev').addEventListener('click', () => renderSlide(idx - 1));
-  document.getElementById('btn-next').addEventListener('click', () => renderSlide(idx + 1));
+  document.getElementById('btn-prev').addEventListener('click', () => step(-1));
+  document.getElementById('btn-next').addEventListener('click', () => step(1));
   btnNotes.addEventListener('click', () => { notesDrawer.classList.toggle('open'); btnNotes.classList.toggle('active'); });
   document.getElementById('btn-overview').addEventListener('click', () => { overviewModal.classList.toggle('open'); updateOverviewHighlight(); });
   document.getElementById('close-overview').addEventListener('click', () => overviewModal.classList.remove('open'));
@@ -6751,13 +6849,16 @@
   document.getElementById('btn-print').addEventListener('click', () => window.print());
 
   window.addEventListener('keydown', (e) => {
+    if(e.key===' ' && e.target.tagName==='BUTTON')e.preventDefault();
     if (e.key === 'Escape') { overviewModal.classList.remove('open'); return; }
     if (overviewModal.classList.contains('open')) {
       if (e.key.toLowerCase() === 'g') overviewModal.classList.remove('open');
       return;
     }
-    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); renderSlide(idx + 1); }
-    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); renderSlide(idx - 1); }
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key.toLowerCase()==='t'){toggleLesson();return;}
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); step(1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); step(-1); }
     else if (e.key === 'Home') { e.preventDefault(); renderSlide(0); }
     else if (e.key === 'End') { e.preventDefault(); renderSlide(total - 1); }
     else if (e.key.toLowerCase() === 'n') { notesDrawer.classList.toggle('open'); btnNotes.classList.toggle('active'); }
