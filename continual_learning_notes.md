@@ -1,7 +1,7 @@
 # Continual Learning: A Two-Loop Framework (1987–2026)
-**Companion Guide to the 145-Slide Lecture Deck**
+**Companion Guide to the 140-Slide Lecture Deck**
 
-- **PDF Slides:** [continual_learning_presentation.pdf](continual_learning_presentation.pdf) (145 pages, 16:9 widescreen)
+- **PDF Slides:** [continual_learning_presentation.pdf](continual_learning_presentation.pdf) (140 pages, 16:9 widescreen)
 - **Interactive HTML Source:** [continual_learning_presentation.html](continual_learning_presentation.html)
 
 ---
@@ -20,13 +20,14 @@
 
 ---
 
-## 2. Lecture Structure (145 Slides Total)
+## 2. Lecture Structure (140 Slides Total)
 
 - **Slides 1–7** cover motivation, the problem setting, the two-loop framework, course structure and historical foundations.
 - **Inner Loop (Sections 1–5):**
-  - **1. Regularization-Based Approaches** (Slides 8–29)
-  - **2. Meta-Learning-Based Approaches** (Slides 30–45)
-    - Slides 35–37 connect OML and ANML to feature overlap and linear probing. Ask why two equally sparse inputs can produce different updates. Then compare the original classifier and a fresh probe against their own baselines.
+  - **1. Regularization-Based Model** (Slides 8–26)
+  - **2. Meta-Learning-Based Approaches** (Slides 27–45)
+    - Slides 39–43 compare learned optimizers, hypernetworks and HyperTuning. The final comparison uses held-out P3 results from Phang et al. (2023).
+    - Slides 32–33 connect OML and ANML to feature overlap. Ask why equally sparse inputs can produce different updates.
   - **3. In-Context Learning-Based Approaches** (Slides 46–62)
   - **4. TTT, SSM, and Linear Attention** (Slides 63–85, ordered **TTT → SSM → Linear Attention**)
   - **5. Weight-Space Models** (Slides 86–111)
@@ -39,4 +40,3 @@
   - **Sections 6–9 Synthesis** (Slide 138)
 - **Reference (Section 10):**
   - **10. Method Selection Matrix & Complete Bibliography** (Slides 139–140)
-- **Exercises (slides 141–145)** follow a support ticket router through a policy change. See the [teaching plan](continual_learning_teaching_plan.md) for the classroom sequence and worked answers.

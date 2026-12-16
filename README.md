@@ -1,12 +1,12 @@
 # Continual Learning: A Two-Loop Framework
 
-A 145-slide lecture presentation covering continual learning, meta-learning, in-context adaptation, test-time training (TTT), state-space models (SSMs), linear attention, weight-space models, curriculum learning, self-play, and recursive self-improvement (1987–2026).
+A 140-slide lecture presentation covering continual learning, meta-learning, in-context adaptation, test-time training (TTT), state-space models (SSMs), linear attention, weight-space models, curriculum learning, self-play, and recursive self-improvement (1987–2026).
 
 ## Files
 
-Press **T** in the HTML deck to start a 20-slide class or return to regular navigation. The [teaching plan](continual_learning_teaching_plan.md) includes a 90-minute seminar and a 45-minute option. The [classroom PDF](continual_learning_class.pdf) follows the teaching order. Slides 141–145 contain five fictional support ticket exercises.
+Press **T** in the HTML deck to start a 13-slide class or return to regular navigation. The [teaching plan](continual_learning_teaching_plan.md) includes a 90-minute seminar and a 45-minute option. The [classroom PDF](continual_learning_class.pdf) follows the teaching order.
 
-- **[continual_learning_presentation.pdf](continual_learning_presentation.pdf)** — Print-ready 145-page 16:9 widescreen PDF (`1280×720`) with vector KaTeX math typography and inline SVG diagrams.
+- **[continual_learning_presentation.pdf](continual_learning_presentation.pdf)** — Print-ready 140-page 16:9 widescreen PDF (`1280×720`) with vector KaTeX math typography and inline SVG diagrams.
 - **[continual_learning_presentation.html](continual_learning_presentation.html)** — Single HTML5 + CSS + inline SVG + KaTeX source file (open directly in any modern browser: `←`/`→` navigate, `G` overview grid, `N` speaker notes, `F` fullscreen).
 
 ---
@@ -27,7 +27,7 @@ For RL and discovery, inner inference extends to reward-tilted posteriors $q(\th
 
 | Section | Regime | Core Mechanism & Representative Works |
 | :--- | :--- | :--- |
-| **1. Regularization-Based Approaches** | Global Weight Filtering | Fisher/Hessian priors (`EWC`, `VCL`), replay (`iCaRL`, `DER++`), orthogonal nullspaces (`GPM`, `O-LoRA`, `AlphaEdit`), plasticity renewal (`CBP`), model merging, and continual pretraining (`WSD`). |
+| **1. Regularization-Based Model** | Model updates | Taylor expansion of the old loss and curvature penalties (`EWC`), Variational Continual Learning (`VCL`), replay (`iCaRL`, `DER++`), subspace projection and editing (`GPM`, `O-LoRA`, `AlphaEdit`), modules and prompts (`PNN`, `L2P`), plasticity renewal (`CBP`) and model merging (`TIES`). |
 | **2. Meta-Learning-Based Approaches** | Learned Update Operator | Meta-learning the adaptation operator or amortizing $\Pr(\mathcal{D}_n' \mid \mathcal{D}_{1:n})$ across tasks (`MAML`, `OML/ANML`, `ProtoNets/NEC`, `RL²`, `Algorithm Distillation`, `HyperTuning`). |
 | **3. In-Context Learning-Based Approaches** | Direct Context & Logit Steering | Reward-tilted adaptation in context $x$ (`Song ICRL`, `Kwon Audit`, `Reflexion`, `TextGrad`, `Training-Free GRPO`), predictive logits $z$ (`DPO`, `Proxy-Tuning`, `JitRL`), and inference-VRAM zeroth-order `ES at Scale`. |
 | **4. TTT, SSM, and Linear Attention** | Blurry Boundary (Fast Weights) | Ordered **TTT → SSM → Linear Attention**: `TTT-Linear/MLP`, `Titans/Nested Learning`, `LaCT`, `TTT-E2E`, `TTT-Discover`, `In-Place TTT`, `δ-mem` → `RetNet`, `Mamba-2`, `GLA`, `Gated DeltaNet`, `RWKV-7`, 3:1 Hybrids → `FWPs`, `ICL=GD` (`von Oswald`, `Dai`), `Test-Time Regression`, `MesaNet`, `CCQ` (EMNLP 2026 Best Paper), `WeightFormer`. |

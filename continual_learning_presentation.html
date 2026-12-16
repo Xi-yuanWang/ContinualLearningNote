@@ -364,7 +364,7 @@
       <div class="accent-bar" style="width:84px; margin-bottom:32px;"></div>
       <h1 class="main-title" style="font-size:62px; margin-bottom:24px;">Continual Learning</h1>
       <p class="subtitle" style="font-size:26px; line-height:1.42; max-width:920px; margin-bottom:0; color:var(--slate);">Inner Loop for Model Update and Outer Loop for Task Synthesis</p>
-    <div class="speaker-note">Ask for a show of hands. Who would approve an update if accuracy rose by five points? Leave the vote on the board. We will revisit it after measuring which tickets changed.</div>
+    <div class="speaker-note">Which measurements would show that an update preserves earlier skills?</div>
     </section>
 
     <!-- ==================== SLIDE 02: REAL-WORLD MOTIVATION (VIVID FIGURE) ==================== -->
@@ -577,7 +577,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Sequential Classification</strong></td><td>New task / class batch at stage $i$</td><td>Held-out test over all tasks $1\dots n$</td><td>No full retraining</td></tr>
-            <tr><td><strong>Enterprise / Coding Agent</strong></td><td>Daily commits, docs, user feedback</td><td>Live repo tickets &amp; PRs today</td><td>Exceeds context length</td></tr>
+            <tr><td><strong>Enterprise / Coding Agent</strong></td><td>Daily commits, docs, user feedback</td><td>Live repo issues &amp; PRs today</td><td>Exceeds context length</td></tr>
             <tr><td><strong>Test-Time Specialization</strong></td><td>Problem context &amp; search rollouts</td><td>Hard test instance or kernel</td><td>Fast per-task adaptation</td></tr>
             <tr class="highlight"><td><strong>Open-Ended RSI</strong></td><td>Self-synthesized problems &amp; traces</td><td>Harder benchmarks &amp; verifiers</td><td>$(\mathcal{D}_i, \mathcal{D}_i')$ built online</td></tr>
           </tbody>
@@ -591,7 +591,7 @@
         <div class="cite">De Lange, M., et al. (2021). A Continual Learning Survey: Defying Forgetting in Classification Tasks. IEEE TPAMI, 44(7), 3366–3385. · Yao, S. (2025). The Second Half.</div>
         <div class="num">3</div>
       </div>
-      <div class="speaker-note">Write D1 for last month’s labeled tickets and D2 for this month’s. Ask for an example of a downstream test. Accept fresh tickets with independently checked destinations. Reserve a separate old-ticket set for measuring retention.</div>
+      <div class="speaker-note">Identify the training streams and their corresponding held-out evaluations. Keep prior evaluations available after every update.</div>
     </section>
 
     <!-- ==================== SLIDE 04: THE TWO-LOOP FRAMEWORK ==================== -->
@@ -688,7 +688,7 @@
         <div class="cite">Müller, S., et al. (2022). Transformers Can Do Bayesian Inference (PFNs). ICLR 2022. · Dherin, B., et al. (2025). Learning without training: The implicit dynamics of in-context learning. arXiv:2507.16003. · Behrouz, A., et al. (2025). Nested Learning. NeurIPS 2025. · Silver, D., &amp; Sutton, R. S. (2025). Welcome to the Era of Experience. · Yao, S. (2025). The Second Half.</div>
         <div class="num">4</div>
       </div>
-      <div class="speaker-note">Trace a single ticket through the diagram. The inner loop changes the router. The outer loop chooses which mistakes become practice and who checks the answers. Ask which loop could make a weak system look good by changing the test.</div>
+      <div class="speaker-note">Trace how the inner loop changes the learner and how the outer loop selects experience and verifies progress.</div>
     </section>
 
     <!-- ==================== SLIDE 05: COURSE STRUCTURE (MENU AFTER FRAMEWORK) ==================== -->
@@ -704,8 +704,8 @@
               <div class="roadmap-item">
                 <div class="roadmap-num">1</div>
                 <div>
-                  <h4>Regularization-Based Approaches</h4>
-                  <p>Curvature priors (EWC, VCL), replay (DER++), nullspaces (GPM, AlphaEdit), plasticity (CBP), CPT.</p>
+                  <h4>Regularization-Based Model</h4>
+                  <p>Regularization, replay, projection and editing, modules, plasticity renewal and merging.</p>
                 </div>
               </div>
               <div class="roadmap-item">
@@ -965,19 +965,19 @@
 
 <section class="slide divider-slide">
       <div class="part-tag">Inner Loop · Section 1</div>
-      <h2 class="part-title">Regularization-Based Approaches:<br>From EWC to Continual Pretraining</h2>
-      <p class="part-sub">Protocols · EWC &amp; VCL · Replay (iCaRL, GEM, DER++) · Nullspaces (OGD, GPM, O-LoRA) · Prompts (PNN, HAT, L2P) · Plasticity (CBP) · AlphaEdit · Merging (TIES) · Industry CPT</p>
-      <div class="part-question">How do regularization, replay, nullspaces, and plasticity constrain sequential updates $P(\theta_i \mid \theta_{i-1}, \mathcal{D}_i)$ without forgetting?</div>
+      <h2 class="part-title">Regularization-Based Model</h2>
+      <p class="part-sub">1. Regularization · 2. Replay · 3. Subspace projection · 4. Modules and prompts · 5. Plasticity renewal · 6. Model merging</p>
+      <div class="part-question">What does each method change, what does it preserve, and where can it fail?</div>
       <div class="slide-footer">
         <div class="cite"></div>
         <div class="num">8</div>
       </div>
-      <div class="speaker-note">Part 1 gives a thorough 16-slide tour of General Continual Learning—starting with why benchmark protocols dictate which methods win, then tracing all seven branches through to industrial continual pretraining.</div>
+      <div class="speaker-note">Compare each branch by the part of the model it changes and the information it preserves.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Background and Formal Setting</div>
-      <h2 class="slide-title">Regularization-Based Continual Learning: Problem Formulation and Metrics</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Evaluating the methods</div>
+      <h2 class="slide-title">How do we measure retention and transfer?</h2>
       <div class="slide-rule"></div>
       <div class="slide-body">
         <div class="eq-box">
@@ -1006,8 +1006,7 @@
           </div>
         </div>
         <div class="callout">
-          <strong>Design Axes:</strong> Replay allowance, test-time task IDs (Task-IL vs. Class-IL), and fixed vs. expandable capacity.
-        </div>
+          <strong>Fair comparisons</strong> require the same test information, memory budget and model capacity.</div>
       </div>
       <div class="slide-footer">
         <div class="cite">Lopez-Paz, D., &amp; Ranzato, M. (2017). Gradient Episodic Memory for Continual Learning. NeurIPS 2017. · De Lange, M., et al. (2021). A Continual Learning Survey: Defying Forgetting in Classification Tasks. IEEE TPAMI, 44(7), 3366–3385.</div>
@@ -1016,204 +1015,46 @@
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
-      <h2 class="slide-title">Evaluation Protocols: Task-IL, Domain-IL, and Class-IL</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 1 of 6 · Regularization</div>
+      <h2 class="slide-title">Elastic Weight Consolidation (EWC) starts with the old loss</h2>
       <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <div class="callout">
-          <strong>van de Ven &amp; Tolias (2019):</strong> Three distinct CL settings—Task-IL winners routinely collapse near 0% on Class-IL.
-        </div>
-        <div class="grid-3">
-          <div class="card blue">
-            <h3>1. Task-IL</h3>
-            <p class="small" style="margin-bottom:6px;">Task ID $t$ given at test time (multi-head Permuted-MNIST/Split-CIFAR).</p>
-            <ul class="clean compact">
-              <li><strong>Easiest:</strong> Routes to task heads/masks.</li>
-              <li><strong>Winners:</strong> EWC, HAT, PackNet, PNN, HyperNets.</li>
-            </ul>
-          </div>
-          <div class="card amber">
-            <h3>2. Domain-IL</h3>
-            <p class="small" style="margin-bottom:6px;">Fixed classes, shifting $p_t(x)$, no task ID.</p>
-            <ul class="clean compact">
-              <li><strong>Medium:</strong> Adapts features; preserves shared boundaries.</li>
-              <li><strong>Winners:</strong> Replay, GPM, O-LoRA, WSD+Replay CPT.</li>
-            </ul>
-          </div>
-          <div class="card rose">
-            <h3>3. Class-IL</h3>
-            <p class="small" style="margin-bottom:6px;">Sequential new classes, <strong>no task ID</strong> across all episodes.</p>
-            <ul class="clean compact">
-              <li><strong>Hardest:</strong> EWC/SI collapse from recency bias.</li>
-              <li><strong>Winners:</strong> iCaRL, DER++, L2P.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lineage-bar">
-          <span class="l-tag blue">Trigger</span>
-          <strong>Online/Task-Free CL</strong> (Aljundi '19) &amp; <strong>LLM CL</strong> drove Domains 01–06.
-        </div>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.4">
+
+        <p><strong>How much would a new step hurt task A?</strong> Let $\theta_A^*$ minimize the old loss locally. Write $\Delta=\theta-\theta_A^*$ and let $H_A=\nabla^2 L_A(\theta_A^*)$ be its Hessian.</p>
+        <div class="eq-box">$$L_A(\theta_A^*+\Delta) \approx L_A(\theta_A^*) + \underbrace{\nabla L_A(\theta_A^*)^\top \Delta}_{0\text{ at a stationary point}} + \tfrac12 \Delta^\top H_A \Delta$$</div>
+        <p><strong>Keep the curvature.</strong> The constant has no effect on the optimizer. Keeping only diagonal entries gives a separate cost for moving each weight.</p>
+        <div class="eq-box">$$\min_{\theta}\quad L_B(\theta) + \frac{\lambda}{2}\sum_i h_i(\theta_i-\theta_{A,i}^*)^2,\qquad h_i=(H_A)_{ii}$$</div>
+        <p><strong>Equal steps, different costs.</strong> With $\lambda=1$, a unit move costs $4.5$ when $h_i=9$ and $0.5$ when $h_i=1$. The steeper direction costs nine times as much.</p>
+        <div class="lineage-bar">The original EWC algorithm uses diagonal Fisher information as a practical estimate of curvature. It can differ from the loss Hessian.</div>
       </div>
-      <div class="slide-footer">
-        <div class="cite">van de Ven, G. M., &amp; Tolias, A. S. (2019). Three scenarios for continual learning. arXiv:1904.07734; expanded in Nature Machine Intelligence (2022), 4, 1185–1197. · Aljundi, R., Lin, M., Goujaud, B., &amp; Bengio, Y. (2019). Gradient based sample selection for online continual learning. Advances in Neural Information Processing Systems (NeurIPS 2019).</div>
-        <div class="num">10</div>
-      </div>
-      <div class="speaker-note">Cover the queue label on the new ticket. Can the router ask for a task ID at prediction time? No. Adding Returns expands the answer set, so use class-incremental evaluation. A new writing style with unchanged queues would give a domain shift.</div>
+      <div class="slide-footer"><div class="cite" style="font-size:12px">Kirkpatrick et al. (2017). <a href="https://arxiv.org/pdf/1612.00796">Overcoming catastrophic forgetting in neural networks</a>. PNAS, 114, 3521–3526.</div><div class="num">10</div></div>
+      <div class="speaker-note">Expand the old loss at its minimum. The gradient vanishes. Drop the constant and keep the diagonal curvature terms.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
-      <h2 class="slide-title">Elastic Weight Consolidation (EWC): Selective Synaptic Consolidation</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 1 of 6 · Regularization</div>
+      <h2 class="slide-title">What do regularization methods preserve?</h2>
       <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p>Sequential Permuted-MNIST &amp; Atari DQN; <strong>fixed network</strong>, <strong>zero replay</strong>, known boundaries.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus &amp; Prize</span>
-            <p>Bayesian synaptic consolidation—<strong>2026 NeurIPS Sejnowski–Hinton Prize</strong> (&gt;50K citations).</p>
-          </div>
-        </div>
-        <div class="grid-2-wide" style="gap:18px;">
-          <div class="card blue">
-            <h3>Laplace Sequential Bayes</h3>
-            <div class="eq-box" style="font-size:14.2px;">
-              $$\log p(\theta \mid \mathcal{D}_A, \mathcal{D}_B) = \log p(\mathcal{D}_B \mid \theta) + \log p(\theta \mid \mathcal{D}_A) - \log p(\mathcal{D}_B)$$
-              $$\mathcal{L}(\theta) = \mathcal{L}_B(\theta) + \sum_{i} \frac{\lambda}{2}\, F_i \left(\theta_i - \theta_{A,i}^*\right)^2, \qquad F_i = \mathbb{E}_{\mathcal{D}_A}\!\left[\left(\frac{\partial \log p(y\mid x;\theta)}{\partial \theta_i}\right)^2\right]$$
-            </div>
-            <p class="small" style="margin-top:5px;">Diagonal Fisher $F_i$ protects steep weights at $O(D)$ cost. <em>Limits:</em> fails Class-IL, $O(K)$ memory, ignores covariance.</p>
-          </div>
-          <div class="card white" style="padding:12px;">
-            <h3 style="text-align:center; font-size:13.5px; margin-bottom:2px;">Overlapping Low-Error Manifolds</h3>
-            <div class="svg-wrap">
-              <svg viewBox="0 0 400 215" width="400" height="215" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#8b1e24"/></marker>
-                  <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5e3c"/></marker>
-                </defs>
-                <line x1="30" y1="190" x2="380" y2="190" stroke="#94a3b8" stroke-width="1.5"/>
-                <line x1="30" y1="190" x2="30" y2="12" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="374" y="206" text-anchor="end" font-size="10.5" fill="#475569">θ₁ (low F₁)</text>
-                <text x="38" y="23" font-size="10.5" fill="#475569">θ₂ (high F₂)</text>
-                <ellipse cx="205" cy="128" rx="140" ry="27" fill="#f1f5f9" fill-opacity="0.72" stroke="#1b365d" stroke-width="1.8"/>
-                <ellipse cx="282" cy="96" rx="34" ry="78" fill="#f1f5f9" fill-opacity="0.65" stroke="#475569" stroke-width="1.8"/>
-                <ellipse cx="282" cy="128" rx="25" ry="17" fill="#10b981" fill-opacity="0.35" stroke="#1b365d" stroke-width="1.8" stroke-dasharray="4 3"/>
-                <circle cx="135" cy="128" r="5" fill="#111827"/>
-                <text x="126" y="120" text-anchor="end" font-size="11.5" font-weight="800" fill="#111827">θ<tspan baseline-shift="super" font-size="75%">*</tspan><tspan baseline-shift="sub" font-size="75%">A</tspan></text>
-                <path d="M 140 124 Q 200 74 275 56" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar-r)"/>
-                <text x="115" y="42" font-size="10.5" font-weight="700" fill="#8b1e24">No penalty (forgets A)</text><text x="72" y="168" font-size="9.5" fill="#1b365d">Task A low-error basin</text><text x="322" y="28" font-size="9.5" fill="#475569">Task B basin</text>
-                <path d="M 141 128 L 273 128" fill="none" stroke="#1b365d" stroke-width="2.6" marker-end="url(#ar-g)"/>
-                <text x="208" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#1b5e3c">EWC</text>
-                <circle cx="282" cy="128" r="5" fill="#1b5e3c"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="lineage-bar">
-          <span class="l-tag blue">Impact</span>
-          Founded quantitative deep CL—spawning LwF, SI, MAS, Online EWC, and VCL.
-        </div>
-      </div>
-      <div class="slide-footer">
-        <div class="cite">Kirkpatrick, J., Pascanu, R., Rabinowitz, N., Veness, J., Desjardins, G., Rusu, A. A., Milan, K., Quan, J., Ramalho, T., Grabska-Barwinska, A., Hassabis, D., Clopath, C., Kumaran, D., &amp; Hadsell, R. (2017). Overcoming catastrophic forgetting in neural networks. Proceedings of the National Academy of Sciences (PNAS), 114(13), 3521–3526. (NeurIPS 2026 Sejnowski–Hinton Prize).</div>
-        <div class="num">11</div>
-      </div>
-      <div class="speaker-note">Draw two parameters. Give each a displacement of one and importance weights of nine and one. Which move incurs the larger quadratic penalty? The first costs nine times as much. Ask what happens when that coordinate is needed for Returns.</div>
-    </section>
-
-<section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Representative Work Deep Dive</div>
-      <h2 class="slide-title">EWC: Intuition, Algorithm, and Main Empirical Evidence</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body">
-        <div class="grid-2">
-          <div class="card blue">
-            <h3>Intuition &amp; Algorithm</h3>
-            <ul class="clean">
-              <li><strong>Geometry:</strong> Stiffens high-$F_i$ weights, guiding Task $B$ along flat null directions of Task $A$.</li>
-              <li><strong>Per Task $t$:</strong> Train $\theta^*_t$ under $\frac{\lambda}{2}\sum_{k \le t} F_{k,i}(\theta_i - \theta^*_{k,i})^2$; compute $F_{t,i} = \mathbb{E}[(\partial_{\theta_i}\log p(y|x;\theta^*_t))^2]$; store $(\theta^*_t, F_t)$ in $O(D)$.</li>
-              <li><strong>Laplace:</strong> Axis-aligned Gaussian $\mathcal{N}(\theta^*_A, \text{diag}(F_A)^{-1})$, ignoring weight correlations.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Experiments (PNAS 2017)</h3>
-            <table class="academic compact">
-              <thead><tr><th>Benchmark</th><th>SGD / DQN</th><th>L2</th><th>EWC</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Permuted MNIST (3t)</strong></td><td>~74%</td><td>~89%</td><td class="gain">~98%</td></tr>
-                <tr><td><strong>Permuted MNIST (10t)</strong></td><td>~45%</td><td>~80%</td><td class="gain">~97%</td></tr>
-                <tr class="highlight"><td><strong>Atari DQN (10 games)</strong></td><td>~0%</td><td>~0%</td><td class="gain">~75% single-game</td></tr>
-              </tbody>
-            </table>
-            <ul class="clean compact" style="margin-top:10px;">
-              <li><strong>Fisher Audit:</strong> Low early-layer overlap on 10-task MNIST confirms subspace allocation.</li>
-              <li><strong>Class-IL Failure:</strong> Drops &lt;20% on Split-CIFAR-10 (vs. &gt;60% replay).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <div class="cite">Kirkpatrick, J., Pascanu, R., Rabinowitz, N., et al. (2017). Overcoming catastrophic forgetting in neural networks. Proceedings of the National Academy of Sciences (PNAS), 114(13), 3521–3526.</div>
-        <div class="num">12</div>
-      </div>
-    </section>
-
-<section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
-      <h2 class="slide-title">Branching from EWC: LwF ('17), SI ('17), MAS ('18), Online EWC ('18) &amp; VCL ('18)</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Replay-free fixed-network CL</strong>—fixing EWC's Fisher pass, $O(K)$ memory, labels, and Laplace point.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Output distillation (LwF), online importance (SI/MAS/Online EWC), and variational Bayes (VCL).</p>
-          </div>
-        </div>
-        <table class="academic">
-          <thead>
-            <tr><th style="width:19%;">Work</th><th style="width:23%;">Flaw Fixed</th><th style="width:36%;">Mechanism / Equation</th><th style="width:22%;">Limit</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>LwF</strong> ('17)</td><td>Weight stiffness</td><td>Distill old $y_o$ on new $X_n$</td><td>Large domain shift</td></tr>
-            <tr><td><strong>SI</strong> ('17)</td><td>Post-task Fisher</td><td>Path integral $\omega_i = -\int g_i(\theta) d\theta_i$</td><td>Underestimates curvature</td></tr>
-            <tr><td><strong>MAS</strong> ('18)</td><td>Labeled $\mathcal{D}_A$</td><td>Norm sensitivity $\nabla_{\theta_i} \|F(x;\theta)\|_2^2$</td><td>Still diagonal</td></tr>
-            <tr><td><strong>Online EWC</strong> ('18)</td><td>$O(K)$ memory</td><td>$F^* \leftarrow \gamma F^* + F_t$ at latest $\theta^*$</td><td>$O(1)$; delicate $\gamma$</td></tr>
-            <tr class="highlight"><td><strong>VCL</strong> ('18)</td><td>Laplace point</td><td>$\min_q \text{KL}(q_t(\theta)\|q_{t-1}(\theta)) - \mathbb{E}_{q_t}[\log p(\mathcal{D}_t|\theta)]$ + coreset</td><td>Hard at 7B+ LLMs</td></tr>
-          </tbody>
-        </table>
-        <div class="lineage-bar">
-          <span class="l-tag purple">Next</span>
-          Pure regularization fails Class-IL cross-task separation—driving <strong>Experience Replay</strong>.
-        </div>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.42">
+<table class="academic" style="font-size:17px;line-height:1.4"><thead><tr><th>Method</th><th>What it preserves</th><th>How it works</th></tr></thead><tbody><tr><td style="padding:9px 10px">Learning without Forgetting (LwF)</td><td style="padding:9px 10px">Old predictions</td><td style="padding:9px 10px">Match the previous model’s outputs on new inputs.</td></tr>
+<tr><td style="padding:9px 10px">Synaptic Intelligence (SI)</td><td style="padding:9px 10px">Weights that helped reduce loss</td><td style="padding:9px 10px">Track each weight’s contribution along the training path.</td></tr>
+<tr><td style="padding:9px 10px">Memory Aware Synapses (MAS)</td><td style="padding:9px 10px">Weights that affect the output</td><td style="padding:9px 10px">Estimate sensitivity from changes in the output norm.</td></tr>
+<tr><td style="padding:9px 10px">Online EWC</td><td style="padding:9px 10px">A running estimate of weight importance</td><td style="padding:9px 10px">Combine past and current importance estimates at the latest solution.</td></tr>
+<tr><td style="padding:9px 10px"><strong>Variational Continual Learning (VCL)</strong></td><td style="padding:9px 10px"><strong>A distribution over weights</strong></td><td style="padding:9px 10px">Use the previous approximate posterior as the prior for the next task.</td></tr></tbody></table><p style="font-size:19px">In VCL, $q_{t-1}$ describes plausible weights before task $t$. The new distribution $q_t$ must fit the new data while staying close to $q_{t-1}$.</p><div class="lineage-bar" style="font-size:17px">For a Gaussian approximation, a narrow distribution means less freedom to move the weight. A broad distribution allows a larger change.</div>
       </div>
       <div class="slide-footer">
         <div class="cite">Li, Z., &amp; Hoiem, D. (2017). Learning without Forgetting. IEEE TPAMI, 40(12), 2935–2947. · Zenke, F., Poole, B., &amp; Ganguli, S. (2017). Continual learning through synaptic intelligence. ICML 2017. · Aljundi, R., et al. (2018). Memory Aware Synapses. ECCV 2018. · Schwarz, J., et al. (2018). Progress &amp; Compress. ICML 2018. · Nguyen, C. V., Li, Y., Bui, T. D., &amp; Turner, R. E. (2018). Variational Continual Learning. ICLR 2018.</div>
-        <div class="num">13</div>
+        <div class="num">11</div>
       </div>
-      <div class="speaker-note">Every follow-up paper after EWC targeted one concrete engineering or theoretical weakness of EWC—yet all of them hit the same Class-IL wall, forcing the field to branch into Replay, Orthogonal Subspaces, and Modularity.</div>
+      <div class="speaker-note">VCL stands for Variational Continual Learning. It balances the expected loss on the new data against a KL divergence from the previous weight distribution. With a diagonal Gaussian, the learner carries a mean and variance per weight. A small optional coreset can supplement this update.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
-      <h2 class="slide-title">Solving Class-IL: iCaRL (Rebuffi, CVPR '17) &amp; Deep Generative Replay (Shin '17)</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 2 of 6 · Replay</div>
+      <h2 class="slide-title">Replay with stored examples (iCaRL) or generated examples (DGR)</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Class-IL</strong> (ImageNet-1000, CIFAR-100): sequential classes classified jointly with <strong>no task ID</strong>.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Hippocampal replay via exemplars (iCaRL) or synthetic data (DGR) to curb recency bias.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">iCaRL stores selected examples. Generative replay reconstructs past examples with a learned model.</p>
         <div class="grid-2" style="gap:18px;">
           <div class="card blue">
             <h3>1. iCaRL (CVPR '17)</h3>
@@ -1239,26 +1080,17 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Rebuffi, S.-A., Kolesnikov, A., Sperl, G., &amp; Lampert, C. H. (2017). iCaRL: Incremental Classifier and Representation Learning. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2017). · Shin, H., Lee, J. K., Kim, J., &amp; Kim, J. (2017). Continual learning with deep generative replay. Advances in Neural Information Processing Systems (NeurIPS 2017).</div>
-        <div class="num">14</div>
+        <div class="num">12</div>
       </div>
-      <div class="speaker-note">Notice why iCaRL used a Nearest-Mean-of-Exemplars classifier instead of a standard linear head: in Class-IL, the softmax weights for new classes grow much larger norms than old classes, causing extreme recency bias.</div>
+      <div class="speaker-note">Compare stored exemplars with generated ones. What determines whether they represent earlier data well?</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 2 of 6 · Replay</div>
       <h2 class="slide-title">GEM ('17), ER ('19), DER++ (NeurIPS '20) &amp; CLS-ER (ICLR '22)</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Online / General CL</strong>: blurry boundaries, 200–500 buffers, strict compute.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Maximize retention per sample via gradient constraints, smart retrieval, logits, and EMA.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">A replay buffer can supply old gradients, labels or model scores. Each choice changes the training signal.</p>
         <div class="grid-2" style="gap:18px;">
           <div class="card blue">
             <h3>Core Mechanisms</h3>
@@ -1268,7 +1100,7 @@
             </div>
             <ul class="clean compact" style="margin-top:4px;">
               <li><strong>GEM / A-GEM ('17/'19):</strong> Constrains buffer interference; A-GEM collapses $K$ QPs into 1 projection.</li>
-              <li><strong>DER++ ('20):</strong> Reservoir-samples $(x, y, z_{\text{old}})$, matching logits + hard labels.</li>
+              <li><strong>DER++</strong> stores each input, its true label and the model’s raw scores before softmax. It replays both targets.</li>
             </ul>
           </div>
           <div class="card green">
@@ -1287,30 +1119,18 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Lopez-Paz, D., &amp; Ranzato, M. (2017). Gradient Episodic Memory for Continual Learning. NeurIPS 2017. · Chaudhry, A., et al. (2019). Efficient Lifelong Learning with A-GEM. ICLR 2019. · Rolnick, D., et al. (2019). Experience Replay for Continual Learning. NeurIPS 2019. · Buzzega, P., Boschini, M., Porrello, A., Abati, D., &amp; Calderara, S. (2020). Dark Experience for General Continual Learning (DER++). NeurIPS 2020. · Arani, E., Sarfraz, F., &amp; Zonooz, B. (2022). Learning Fast, Learning Slow (CLS-ER). ICLR 2022.</div>
-        <div class="num">15</div>
+        <div class="num">13</div>
       </div>
-      <div class="speaker-note">Sketch a buffer of ten tickets. Ask pairs which ones to keep and what label they trust. If storage is forbidden, ask what remains feasible. Old logits require additional storage that grows with the number of classes.</div>
+      <div class="speaker-note">Discuss how the buffer is sampled and how the choice of replay targets changes the training signal.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Representative Work Deep Dive</div>
-      <h2 class="slide-title">Dark Experience Replay (DER++): Intuition, Method, and Main Experiments</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 2 of 6 · Replay</div>
+      <h2 class="slide-title">DER++ replays both saved predictions and true labels</h2>
       <div class="slide-rule"></div>
-      <div class="slide-body">
-        <div class="eq-box">
-          $$\mathcal{L}_{\text{DER++}}(\theta) = \underbrace{\ell(f_\theta(x_t), y_t)}_{\text{current stream}} + \alpha\,\underbrace{\|z_\theta(x') - z'\|_2^2}_{\text{dark logit matching}} + \beta\,\underbrace{\ell(f_\theta(x''), y'')}_{\text{ground-truth replay}}, \qquad (x', z'), (x'', y'') \sim \mathcal{M}$$
-        </div>
-        <div class="grid-2">
-          <div class="card blue">
-            <h3>Intuition &amp; Method</h3>
-            <ul class="clean">
-              <li><strong>Intuition:</strong> Hard labels $(x,y)$ drop class similarities; pre-softmax logits $z'$ preserve boundary geometry.</li>
-              <li><strong>Theory:</strong> $\|z_\theta(x') - z'\|_2^2$ approximates high-temperature KL matching without task boundaries.</li>
-              <li><strong>Buffer:</strong> Fixed $\mathcal{M}$ updated via <em>reservoir sampling</em> for uniform stream coverage.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Class-IL Accuracy (%)</h3>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.42">
+<p style="font-size:19px">Each memory entry stores an old input $x$, its true label $y$ and the vector $z$ of raw class scores (logits) that the model produced when it saw that input.</p><div class="eq-box">$$\mathcal L=\underbrace{\ell(f_\theta(x_t),y_t)}_{\text{current example}}+\alpha\underbrace{\|f_\theta(x')-z'\|_2^2}_{\text{match saved logits}}+\beta\underbrace{\ell(f_\theta(x''),y'')}_{\text{predict the true label}}$$</div><div class="grid-2"><div class="card blue"><h3>Two draws from the same buffer</h3><ul class="clean"><li><strong>$(x',z')$</strong> pairs a past input with its saved logits. Compare them with today’s logits $f_\theta(x')$ on that same input.</li><li><strong>$(x'',y'')$</strong> pairs a past input with its true label. It can come from a different entry.</li><li>$(x_t,y_t)$ is the current example. $\ell$ is cross-entropy. $\alpha$ and $\beta$ weight the two replay losses.</li></ul></div><div class="card">
+            <h3>Accuracy across all learned classes (%)</h3>
             <table class="academic compact">
               <thead><tr><th>Method (Buffer)</th><th>CIFAR-10 (200)</th><th>CIFAR-10 (500)</th><th>TinyImgNet (500)</th></tr></thead>
               <tbody>
@@ -1320,80 +1140,36 @@
                 <tr><td>ER</td><td>44.8</td><td>57.7</td><td>10.0</td></tr>
                 <tr class="highlight"><td><strong>DER++</strong></td><td class="gain">64.9</td><td class="gain">72.7</td><td class="gain">19.4</td></tr>
               </tbody>
-            </table>
-            <p class="small" style="margin-top:8px;"><strong>Ablation:</strong> $\beta=0$ (DER) drifts; logit + label replay wins Class-IL &amp; Domain-IL.</p>
-          </div>
-        </div>
+            </table></div></div>
       </div>
       <div class="slide-footer">
         <div class="cite">Buzzega, P., Boschini, M., Porrello, A., Abati, D., &amp; Calderara, S. (2020). Dark Experience for General Continual Learning: a Strong, Simple Baseline. Advances in Neural Information Processing Systems (NeurIPS 2020), 33, 15920–15930.</div>
-        <div class="num">16</div>
+        <div class="num">14</div>
       </div>
+      <div class="speaker-note">The primes distinguish samples. They do not indicate derivatives or successive versions of one input. The stored vector is a fixed target from an earlier model state. The learner recalculates only the current logits. The table reports accuracy by buffer capacity.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
-      <h2 class="slide-title">Zero-Replay Geometric Protection: OGD (2020) &amp; GPM (Saha et al., ICLR 2021)</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 3 of 6 · Subspace projection</div>
+      <h2 class="slide-title">Gradient Projection Memory (GPM) starts with layer inputs</h2>
       <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Zero-replay CL</strong>: raw storage forbidden; soft EWC leaks interference.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Project $\Delta W$ onto prior activations' <strong>orthogonal null space</strong>.</p>
-          </div>
-        </div>
-        <div class="grid-2" style="gap:18px;">
-          <div class="card blue">
-            <h3>Core Mechanisms</h3>
-            <div class="eq-box" style="font-size:14.2px;">
-              $$(W + \Delta W_B) X_A = W X_A \iff \mathbf{\Delta W_B X_A = 0}$$
-              $$\text{GPM:}\;\; R_l = U_l \Sigma_l V_l^\top \;\xrightarrow{\text{top-}k}\; M_l, \qquad g_{\text{proj}} = g - (M_l M_l^\top)\, g$$
-            </div>
-            <ul class="clean compact" style="margin-top:5px;">
-              <li><strong>OWM ('19) / OGD ('20):</strong> Iterative projector $P$ or Gram–Schmidt orthogonalization.</li>
-              <li><strong>GPM (ICLR '21):</strong> Stores top-$k$ SVD basis $M_l$ ($\epsilon_{\text{th}} = 97\text{–}99\%$).</li>
-            </ul>
-          </div>
-          <div class="card green">
-            <h3>Practice &amp; Limits</h3>
-            <ul class="clean compact">
-              <li><strong>Gains:</strong> Matches/beats A-GEM &amp; ER on 5-Dataset, CIFAR-100, MiniImageNet (<em>0 replay</em>).</li>
-              <li><strong>Saturation:</strong> After 10–20 tasks, $\text{span}(M_l)$ fills $\mathbb{R}^d$, blocking plasticity.</li>
-              <li><strong>TRGP ('22):</strong> Scaled updates in <em>correlated</em> subspaces restore forward transfer.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lineage-bar">
-          <span class="l-tag rose">LLM Branch</span>
-          GPM ported to LoRA/LLMs in <strong>O-LoRA</strong>, <strong>InfLoRA</strong>, and <strong>AlphaEdit</strong>.
-        </div>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.42">
+<p style="font-size:19px">For one layer $y=Wx$, stack $n$ old input activations as columns of $X_A=[x_1,\ldots,x_n]\in\mathbb R^{d\times n}$. Each column has $d$ features. A weight update $\Delta W$ preserves these outputs when $\Delta W X_A=0$.</p><div class="eq-box">$$X_A=U\Sigma V^\top \qquad\Longrightarrow\qquad X_A X_A^\top=U\Sigma^2 U^\top$$</div><table class="academic" style="font-size:17px;line-height:1.4"><thead><tr><th>Decomposition</th><th>What it gives us</th></tr></thead><tbody><tr><td style="padding:9px 10px">Compact singular value decomposition of $X_A$</td><td style="padding:9px 10px">Columns of $U$ are feature directions. The diagonal of $\Sigma$ gives their strengths. Columns of $V$ describe the corresponding sample directions.</td></tr>
+<tr><td style="padding:9px 10px">Eigendecomposition of $X_A X_A^\top$</td><td style="padding:9px 10px">The same feature directions have eigenvalues equal to the squared singular values. The sample Gram matrix $X_A^\top X_A$ gives $V$ instead.</td></tr></tbody></table><div class="lineage-bar" style="font-size:17px">Keep the first $k$ columns of $U$ as an orthonormal basis $M$. GPM stores those directions for the next update. Forming the Gram matrix is optional.</div>
       </div>
       <div class="slide-footer">
         <div class="cite">Zeng, G., Chen, Y., Cui, B., &amp; Yu, S. (2019). Continual learning of context-dependent processing in neural networks (OWM). Nature Machine Intelligence, 1, 364–372. · Farajtabar, M., Azizan, N., Mott, A., &amp; Li, A. (2020). Orthogonal Gradient Descent for Continual Learning. AISTATS 2020. · Saha, G., Garg, I., &amp; Roy, K. (2021). Gradient Projection Memory for Continual Learning. ICLR 2021. · Lin, S., et al. (2022). TRGP: Trust Region Gradient Projection for Continual Learning. ICLR 2022.</div>
-        <div class="num">17</div>
+        <div class="num">15</div>
       </div>
-      <div class="speaker-note">GPM is one of the cleanest papers in continual learning: just 10 lines of SVD + projection math deliver zero-replay stability across ResNets and AlexNets—until the layer's finite rank fills up.</div>
+      <div class="speaker-note">Write the dimensions of the two Gram matrices on the board. The feature matrix is d by d, while the sample matrix is n by n. For a repeated singular value the basis may rotate within its eigenspace. GPM selects k by retained squared singular-value energy. Later tasks add directions from the residual outside the existing span. OGD instead constructs a protected subspace from output gradients.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 3 of 6 · Subspace projection</div>
       <h2 class="slide-title">Continual LLM Tuning Without Replay: O-LoRA (EMNLP '23) &amp; InfLoRA (CVPR '24)</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>15-task LLM tuning</strong> (T5-Large/LLaMA-7B): full SVD too costly; replay disallowed.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Combine LoRA + GPM orthogonality so adapters sum cleanly without interference.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">O-LoRA and InfLoRA constrain the directions available to new adapters to reduce interference.</p>
         <div class="grid-2" style="gap:18px;">
           <div class="card blue">
             <h3>Core Mechanisms</h3>
@@ -1421,63 +1197,46 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Wang, X., Chen, T., Ge, Q., Xia, H., Bao, R., Zheng, R., Zhang, Q., Gui, T., &amp; Huang, X. (2023). Orthogonal Subspace Learning for Language Model Continual Learning (O-LoRA). Findings of EMNLP 2023. · Liang, Y.-S., &amp; Li, W.-J. (2024). InfLoRA: Interference-Free Low-Rank Adaptation for Continual Learning. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024).</div>
-        <div class="num">18</div>
+        <div class="num">16</div>
       </div>
       <div class="speaker-note">O-LoRA and InfLoRA show how classical continual learning (GPM) adapted cleanly to the LoRA era—summing mutually orthogonal low-rank adapters directly into the frozen LLM weights without needing a test-time router.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Representative Work Deep Dive</div>
-      <h2 class="slide-title">Orthogonal Subspace Projection (GPM &amp; AlphaEdit): Theory and Main Experiments</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 3 of 6 · Subspace projection</div>
+      <h2 class="slide-title">How projection protects earlier outputs</h2>
       <div class="slide-rule"></div>
-      <div class="slide-body">
-        <div class="eq-box">
-          $$\Delta W\, X_{\text{old}} = 0 \;\Longleftrightarrow\; \Delta W \in \text{Null}(X_{\text{old}}^\top), \qquad g_l \leftarrow g_l - M_l M_l^\top g_l \;\;(\text{GPM}), \qquad \Delta W = R K_1^\top (K_1 K_1^\top + \lambda I)^{-1} P_0 \;\;(\text{AlphaEdit})$$
-        </div>
-        <div class="grid-2">
-          <div class="card blue">
-            <h3>Intuition &amp; Method</h3>
-            <ul class="clean">
-              <li><strong>Linearity:</strong> For $y = W x$, $\Delta W$ preserves $X_{\text{old}}$ iff rows $\perp \text{col}(X_{\text{old}})$.</li>
-              <li><strong>GPM ('21):</strong> SVD $R_l = U_l \Sigma_l V_l^\top$ retains $\epsilon_{\text{th}} \in [0.95, 0.99]$ energy in $M_l$.</li>
-              <li><strong>AlphaEdit ('25):</strong> Projects edits onto null space $P_0 = U_0 U_0^\top$ of $K_0 K_0^\top$.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Results</h3>
-            <table class="academic compact">
-              <thead><tr><th>Benchmark</th><th>Baseline</th><th>Null-Space</th><th>Gain</th></tr></thead>
-              <tbody>
-                <tr><td><strong>GPM · CIFAR-100 (10t)</strong></td><td>EWC 68.8 / ER 71.7</td><td class="gain">72.5% (0 replay)</td><td>BWT = -0.01</td></tr>
-                <tr><td><strong>GPM · 5-Datasets</strong></td><td>EWC 88.6 / A-GEM 84.0</td><td class="gain">91.2% (0 replay)</td><td>Beats replay</td></tr>
-                <tr class="highlight"><td><strong>AlphaEdit · CounterFact (3K)</strong></td><td>MEMIT 63.2%</td><td class="gain">98.9%</td><td>+33% avg</td></tr>
-                <tr><td><strong>O-LoRA · 15-Task NLP</strong></td><td>SeqLoRA / EWC</td><td class="gain">+7–12% avg</td><td>0 replay</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.42">
+<p style="font-size:19px">Let $W$ map $d$ input features to $m$ outputs. Let $G$ be a proposed change to $W$, and let the columns of $M$ be the protected input directions. They are orthonormal, so $M^\top M=I_k$.</p><div class="eq-box">$$P=I_d-MM^\top,\qquad \Delta W=G P,\qquad \Delta W M=G(M-MM^\top M)=0$$</div><p style="font-size:19px">$I_d$ and $I_k$ are identity matrices. The projector $P$ removes the protected component from each row of $G$. It acts on the right because the columns of $W$ index input features.</p><table class="academic" style="font-size:17px;line-height:1.4"><thead><tr><th>Directions kept in $M$</th><th>What the update preserves</th></tr></thead><tbody><tr><td style="padding:9px 10px">All directions spanned by the old inputs $X_A$</td><td style="padding:9px 10px">$P X_A=0$, so $(W+\Delta W)X_A=W X_A$ exactly.</td></tr>
+<tr><td style="padding:9px 10px">Only the leading $k$ directions</td><td style="padding:9px 10px">The retained directions are protected. Components outside that span can still change the old outputs.</td></tr></tbody></table><div class="lineage-bar" style="font-size:17px">The guarantee applies to this layer with fixed inputs. Earlier layers may also change during training.</div>
       </div>
       <div class="slide-footer">
         <div class="cite">Saha, G., Garg, I., &amp; Roy, K. (2021). Gradient Projection Memory for Continual Learning. ICLR 2021. · Fang, J., et al. (2025). AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models. ICLR 2025 (Outstanding Paper).</div>
-        <div class="num">19</div>
+        <div class="num">17</div>
       </div>
+      <div class="speaker-note">For a single output, the transpose of each update row belongs to the null space of the transposed protected basis. Keeping the full input span can leave little freedom to learn. The same projection idea can protect selected factual associations during model editing.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 3 of 6 · Subspace projection</div>
+      <h2 class="slide-title">AlphaEdit applies subspace projection to factual edits</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.42">
+<p style="font-size:19px">A layer with weights $W$ maps an input key to a value. Stack the keys for facts to preserve in $K_0$. Put the keys to edit in $K_1$ and their desired values in $V_1$.</p><div class="eq-box">$$\underbrace{\Delta W K_0=0}_{\text{preserve old associations}}\qquad\qquad\underbrace{(W+\Delta W)K_1\approx V_1}_{\text{fit the new associations}}$$</div><p style="font-size:19px">AlphaEdit builds a projector from $K_0 K_0^\top$. Let $U_0$ contain orthonormal eigenvectors with zero eigenvalues. Project a candidate update $G$ onto these directions.</p><div class="eq-box">$$P_0=U_0U_0^\top,\qquad \Delta W=G P_0,\qquad P_0 K_0=0$$</div><div class="lineage-bar" style="font-size:17px">In practice, a threshold admits near-zero eigenvalues, so protection is approximate. ROME and MEMIT also edit associations, while WISE uses a separate memory.</div>
+      </div>
+      <div class="slide-footer">
+        <div class="cite">Mitchell, E., Lin, C., Bosselut, A., Finn, C., &amp; Manning, C. D. (2022). Fast Model Editing at Scale (MEND). ICLR 2022. · Meng, K., Bau, D., Andonian, A., &amp; Belinkov, Y. (2022). Locating and Editing Factual Associations in GPT (ROME). NeurIPS 2022; MEMIT (ICLR 2023). · Wang, P., et al. (2024). WISE: Rethinking the Knowledge Memory for Lifelong Model Editing. NeurIPS 2024. · Fang, J., et al. (2025). AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models. ICLR 2025 (Outstanding Paper).</div>
+        <div class="num">18</div>
+      </div>
+      <div class="speaker-note">This slide isolates the projection constraint, not the full sequential optimization. GPM removes protected directions and AlphaEdit selects the allowed directions directly. With the same exact protected span the two projectors agree. ROME, MEMIT and WISE do not all enforce this constraint. Test both edit success and changes to unrelated facts.</div>
+    </section>
+
+<section class="slide airy">
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 4 of 6 · Modules and prompts</div>
       <h2 class="slide-title">Zero-Forgetting Isolation: PNN, PackNet, HAT, and CL-HyperNets</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Task-IL</strong> (Atari RL, vision) requiring 0% forgetting with known/inferable task ID $t$.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p><strong>0% forgetting</strong> via structural isolation: columns, masks, hard attention, or hypernetworks.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">These methods reserve parameters for earlier tasks and control which parameters each input uses.</p>
         <table class="academic">
           <thead>
             <tr><th style="width:22%;">Work</th><th style="width:30%;">Mechanism</th><th style="width:24%;">Strength</th><th style="width:24%;">Limit</th></tr>
@@ -1485,7 +1244,7 @@
           <tbody>
             <tr><td><strong>PNN</strong> ('16)</td><td>Freeze columns; add column + laterals</td><td>0% forgetting; Atari transfer</td><td>$O(K^2)$ growth</td></tr>
             <tr><td><strong>PackNet</strong> ('18)</td><td>Train $\to$ prune 75% $\to$ freeze</td><td>Fixed size; 0% forgetting</td><td>Caps at ~4–6 tasks</td></tr>
-            <tr><td><strong>HAT</strong> ('18)</td><td>Hard-attention masks $a_l^{(t)}$ + sparsity</td><td>Auto capacity; SOTA Task-IL</td><td>Needs task ID</td></tr>
+            <tr><td><strong>HAT</strong> ('18)</td><td>Hard-attention masks $a_l^{(t)}$ + sparsity</td><td>Learns which units to reserve</td><td>Needs task ID</td></tr>
             <tr><td><strong>SupSup</strong> ('20)</td><td>Fixed random net; 1 supermask/task</td><td>1 bit/weight; entropy ID</td><td>Needs wide net</td></tr>
             <tr class="highlight"><td><strong>CL-HyperNets</strong> ('20)</td><td>$e_t \to \theta_t$; reg $\|h_\phi(e_k)-\theta_k^*\|^2$</td><td>Compresses nets; transfer</td><td>Hard at LLM scale</td></tr>
           </tbody>
@@ -1497,26 +1256,17 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Rusu, A. A., et al. (2016). Progressive Neural Networks. arXiv:1606.04671. · Mallya, A., &amp; Lazebnik, S. (2018). PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning. CVPR 2018. · Serrà, J., Surís, D., Miron, M., &amp; Karatzoglou, A. (2018). Overcoming Catastrophic Forgetting with Hard Attention to the Task (HAT). ICML 2018. · Wortsman, M., et al. (2020). Supermasks in Superposition (SupSup). NeurIPS 2020. · von Oswald, J., Henning, C., Grewe, B. F., &amp; Sacramento, J. (2020). Continual Learning with Hypernetworks. ICLR 2020.</div>
-        <div class="num">20</div>
+        <div class="num">19</div>
       </div>
       <div class="speaker-note">Notice Johannes von Oswald's ICLR 2020 paper on Continual Learning with Hypernetworks—he will reappear in Part 5 (ICML 2023 ICL=GD and 2024 Mesa-Optimization).</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 4 of 6 · Modules and prompts</div>
       <h2 class="slide-title">Freezing the Backbone: L2P, DualPrompt, and CODA-Prompt</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Pretrained ViTs</strong> (ImageNet-21K) on Class-IL (CIFAR-100, ImageNet-R): <strong>0 replay, 0 task ID</strong>.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Freeze backbone; query a compact key–value prompt pool via input embeddings.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">A frozen backbone can support new classes by selecting learned prompts from the input embedding.</p>
         <div class="grid-2" style="gap:18px;">
           <div class="card blue">
             <h3>Core Mechanisms</h3>
@@ -1545,26 +1295,17 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Wang, Z., Zhang, Z., Lee, C.-Y., Zhang, H., Sun, R., Ren, X., Su, G., Perot, V., Dy, J., &amp; Pfister, T. (2022). Learning to Prompt for Continual Learning (L2P). CVPR 2022. · Wang, Z., et al. (2022). DualPrompt: Complementary Prompting for Rehearsal-Free Continual Learning. ECCV 2022. · Smith, J. S., et al. (2023). CODA-Prompt: COntinual Decomposed Attention-based Prompting. CVPR 2023. · Wang, L., et al. (2023). Hierarchical Decomposition of Prompt-Based Continual Learning (HiDe-Prompt). NeurIPS 2023.</div>
-        <div class="num">21</div>
+        <div class="num">20</div>
       </div>
       <div class="speaker-note">L2P was a genuine watershed in 2022: it proved that once foundation models exist, continual learning is no longer about training a ResNet from scratch—it's about steering and augmenting a frozen pretrained backbone.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 5 of 6 · Plasticity renewal</div>
       <h2 class="slide-title">The Mirror Problem: Shrink &amp; Perturb ('20), Primacy Bias ('22) &amp; Lyle ('23)</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Warm-started SL &amp; online RL</strong> (Atari/MuJoCo): only learning the <em>current</em> task matters.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Why warm-started nets generalize worse—or stop learning—vs. fresh random initialization.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">Compare an existing network with a fresh one on the same new data to measure how readily each learns.</p>
         <div class="grid-3">
           <div class="card blue">
             <h3>1. Shrink &amp; Perturb ('20)</h3>
@@ -1589,33 +1330,24 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Ash, J. T., &amp; Adams, R. P. (2020). On Warm-Starting Neural Network Training. NeurIPS 2020. · Nikishin, E., Schwarzer, M., D'Oro, P., Bacon, P.-L., &amp; Courville, A. (2022). The Primacy Bias in Deep Reinforcement Learning. ICML 2022. · Lyle, C., Zheng, Z., Nikishin, E., Pires, B. A., Pascanu, R., &amp; Dabney, W. (2023). Understanding Plasticity in Neural Networks. ICML 2023. · Sokar, G., et al. (2023). The Dormant Neuron Phenomenon in Deep Reinforcement Learning (ReDo). ICML 2023.</div>
-        <div class="num">22</div>
+        <div class="num">21</div>
       </div>
       <div class="speaker-note">Notice how counterintuitive Ash & Adams (2020) and Nikishin et al. (2022) were: we always assumed warm-starting a neural net from prior data should help, yet in non-stationary or staged training, throwing away part of the network and reinitializing often wins.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 5 of 6 · Plasticity renewal</div>
       <h2 class="slide-title">Perpetual Plasticity: Continual Backpropagation (Dohare, Sutton et al., Nature 2024)</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Ultra-long non-stationary streams</strong> across thousands of vision tasks and continuous RL.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Prove backprop decays to linear accuracy; add minimal unit renewal for perpetual plasticity.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">Continual backpropagation replaces a small fraction of low-utility units to restore learning capacity.</p>
         <div class="grid-2" style="gap:18px;">
           <div class="card amber">
             <h3>Core Algorithm (CBP)</h3>
             <ul class="clean compact">
               <li><strong>Generate-and-Test:</strong> Pairs backprop with continual random feature generation.</li>
-              <li><strong>Utility $u_i$:</strong> Running $|h_i| \times \sum |w_{\text{out}}|$ normalized by incoming norm.</li>
-              <li><strong>Zero-Shock Reset:</strong> Reinit lowest $\rho\%$ mature units ($&gt;m$) from $p_{\text{init}}$; outgoing weights <strong>0</strong>.</li>
+              <li><strong>Utility.</strong> Track how much each unit’s activity varies and how strongly it influences the next layer.</li>
+              <li><strong>Replacement.</strong> Give new units time to mature. Reset low-utility units with fresh incoming weights and zero outgoing weights.</li>
               <li><strong>Theory (ICLR '26):</strong> Links plasticity loss to <strong>Hessian spectral collapse</strong>.</li>
             </ul>
           </div>
@@ -1635,113 +1367,33 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Dohare, S., Hernandez-Garcia, J. F., Lan, Q., Rahman, P., Mahmood, A. R., &amp; Sutton, R. S. (2024). Loss of plasticity in deep continual learning. Nature, 632, 768–774. · He, Y., et al. (2026). Spectral Collapse and Hessian Regularization in Continual Learning. International Conference on Learning Representations (ICLR 2026).</div>
+        <div class="num">22</div>
+      </div>
+      <div class="speaker-note">Zero outgoing weights keep the fresh feature silent at first. Removing the previous feature can still change predictions. Compare plasticity and retention separately.</div>
+    </section>
+
+<section class="slide airy">
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 5 of 6 · Plasticity renewal</div>
+      <h2 class="slide-title">Continual backpropagation tracks the utility of each hidden unit</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.42">
+<p style="font-size:19px">Follow one hidden unit at training step $t$. Its activation is $h_t$ and its running mean is $\bar h_t$. Let $A_t$ be the sum of absolute incoming weights and $B_t$ the sum of absolute outgoing weights.</p><div class="eq-box">$$s_t=|h_t-\bar h_t|\,\frac{B_t}{A_t},\qquad u_t=\eta\,u_{t-1}+(1-\eta)\,s_t$$</div><table class="academic" style="font-size:17px;line-height:1.4"><thead><tr><th>Symbol</th><th>Meaning in the update</th></tr></thead><tbody><tr><td style="padding:9px 10px">$s_t$</td><td style="padding:9px 10px">Current score. Activity that varies around the mean contributes more when outgoing weights are large. This formula assumes $A_t>0$.</td></tr>
+<tr><td style="padding:9px 10px">$u_t$ and $u_{t-1}$</td><td style="padding:9px 10px">Smoothed utility after and before this step. Initialize utility to zero when the unit is created.</td></tr>
+<tr><td style="padding:9px 10px">$\eta$</td><td style="padding:9px 10px">Fraction of the previous utility retained at each step. A value close to one gives a longer memory.</td></tr></tbody></table><div class="lineage-bar" style="font-size:17px">After a minimum age, units become eligible for replacement. At the chosen replacement rate, reset those with the lowest utility. The formula shows the running estimate before bias correction.</div>
+      </div>
+      <div class="slide-footer">
+        <div class="cite">Dohare, S., Hernandez-Garcia, J. F., Lan, Q., Rahman, P., Mahmood, A. R., &amp; Sutton, R. S. (2024). Loss of plasticity in deep continual learning. Nature, 632, 768–774. · <a href="https://arxiv.org/pdf/2108.06325">Dohare et al., Continual Backprop, Fig. 4 and utility update</a>.</div>
         <div class="num">23</div>
       </div>
-      <div class="speaker-note">Notice the elegance of setting outgoing weights to 0 during CBP unit replacement: the newly reinitialized feature starts silent so it causes zero shock to current performance, then smoothly grows via gradient descent if useful.</div>
+      <div class="speaker-note">The layer and unit are fixed, so there are no layer or unit indices. The running mean removes the constant part of the activation. To compare units of different ages, the detailed algorithm corrects for the initial zero estimate. Age counts steps since initialization or the last reset.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Representative Work Deep Dive</div>
-      <h2 class="slide-title">Continual Backpropagation (CBP): Algorithm and Main Nature 2024 Experiments</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body">
-        <div class="eq-box">
-          $$u_l(i) = \eta\, u_l(i) + (1 - \eta)\,\frac{|h_{l,i}|\,\sum_{k}|w_{l+1,k,i}|}{\sum_{j}|w_{l,i,j}|}, \qquad \text{replace lowest-utility mature unit } (\text{age} &gt; m) \text{ at rate } \rho \in [10^{-5}, 10^{-3}]$$
-        </div>
-        <div class="grid-2">
-          <div class="card blue">
-            <h3>Intuition &amp; Method</h3>
-            <ul class="clean">
-              <li><strong>Root Cause:</strong> Standard backprop injects fresh init only at step $0$; units saturate over time.</li>
-              <li><strong>Zero-Shock Renewal:</strong> Reinitializes lowest-$u_l(i)$ mature units with random incoming, <em>zeroed</em> outgoing weights.</li>
-              <li><strong>Diagnostics:</strong> Prevents $\to 80\%$ dead ReLUs, rank collapse, and unbounded norm growth.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Experiments (Nature 2024)</h3>
-            <table class="academic compact">
-              <thead><tr><th>Benchmark</th><th>Backprop</th><th>L2 / S&amp;P</th><th>CBP</th></tr></thead>
-              <tbody>
-                <tr><td><strong>ImageNet (5,000t)</strong></td><td class="warn">89% → 76%</td><td>89% → 85%</td><td class="gain">~89%</td></tr>
-                <tr><td><strong>Permuted MNIST (800t)</strong></td><td class="warn">97% → 86% (Adam 78%)</td><td>~96%</td><td class="gain">&gt;97.5%</td></tr>
-                <tr class="highlight"><td><strong>Class-IL CIFAR-100</strong></td><td class="warn">Below scratch</td><td>Partial</td><td class="gain">Matches fresh init</td></tr>
-                <tr><td><strong>Slippery Ant (50M PPO)</strong></td><td class="warn">~1,000</td><td>~2,500</td><td class="gain">&gt;5,000</td></tr>
-              </tbody>
-            </table>
-            <p class="small" style="margin-top:8px;"><strong>Boundary:</strong> Fixes <em>plasticity</em>, not retention—pair with replay or isolation.</p>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <div class="cite">Dohare, S., Hernandez-Garcia, J. F., Lan, Q., Rahman, P., Mahmood, A. R., &amp; Sutton, R. S. (2024). Loss of plasticity in deep continual learning. Nature, 632, 768–774.</div>
-        <div class="num">24</div>
-      </div>
-    </section>
-
-<section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
-      <h2 class="slide-title">Surgical Fact Updates: ROME, MEMIT, WISE, and AlphaEdit</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>LLM fact patching</strong> (7B–70B, CounterFact/ZsRE): 100s–3,000 edits $(s, r, o \to o^*)$ preserving MMLU/GSM8K.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Closed-form or side-memory MLP edits without collateral knowledge drift.</p>
-          </div>
-        </div>
-        <div class="grid-2" style="gap:18px;">
-          <div class="card blue">
-            <h3>Core Mechanisms</h3>
-            <div class="eq-box" style="font-size:13.8px;">
-              $$\text{MLP } W_{\text{down}}:\;\; \min_{\Delta}\; \|(W+\Delta) K_1 - V_1\|_F^2 \;\;\text{s.t.}\;\; \underbrace{\Delta K_0 = 0}_{\text{AlphaEdit null-space}}$$
-              $$\Delta_{\text{AlphaEdit}} = R K_1^\top P_{\text{null}}\big(K_1 P_{\text{null}} K_1^\top + I\big)^{-1}$$
-            </div>
-            <ul class="clean compact" style="margin-top:4px;">
-              <li><strong>ROME / MEMIT ('22/'23):</strong> Rank-1/batch least-squares updates in mid-layer $W_{\text{down}}$.</li>
-              <li><strong>MEND ('22):</strong> Hypernetwork maps gradients to low-rank local edits.</li>
-              <li><strong>AlphaEdit (ICLR '25):</strong> Projects $\Delta$ onto exact null space $P_{\text{null}}$ of $K_0$.</li>
-            </ul>
-          </div>
-          <div class="card green">
-            <h3>Sequential Scaling</h3>
-            <ul class="clean compact">
-              <li><strong>Collapse:</strong> ROME/MEMIT drift and break fluency after ~100–500 edits.</li>
-              <li><strong>WISE ('24) / AlphaEdit ('25):</strong> Side memory or null-space sustains <strong>2K–3K edits</strong> on LLaMA-3-8B.</li>
-              <li><strong>Limit:</strong> Excels at atomic facts; fails multi-hop logical implications.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lineage-bar">
-          <span class="l-tag blue">Lineage</span>
-          <strong>MEND/ROME</strong> ('22) $\to$ <strong>MEMIT</strong> ('23) $\to$ <strong>WISE</strong> ('24) $\to$ <strong>AlphaEdit</strong> ('25) $\to$ <strong>AlphaEdit+</strong> ('25).
-        </div>
-      </div>
-      <div class="slide-footer">
-        <div class="cite">Mitchell, E., Lin, C., Bosselut, A., Finn, C., &amp; Manning, C. D. (2022). Fast Model Editing at Scale (MEND). ICLR 2022. · Meng, K., Bau, D., Andonian, A., &amp; Belinkov, Y. (2022). Locating and Editing Factual Associations in GPT (ROME). NeurIPS 2022; MEMIT (ICLR 2023). · Wang, P., et al. (2024). WISE: Rethinking the Knowledge Memory for Lifelong Model Editing. NeurIPS 2024. · Fang, J., et al. (2025). AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models. ICLR 2025 (Outstanding Paper).</div>
-        <div class="num">25</div>
-      </div>
-      <div class="speaker-note">Remember that MLP W_down matrix here. In Part 5, In-Place TTT (ICLR 2026 Oral) independently exploits the exact same W_down associative-memory property to run chunkwise test-time training.</div>
-    </section>
-
-<section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Branch 6 of 6 · Model merging</div>
       <h2 class="slide-title">Asynchronous Composition: Task Arithmetic, TIES, and DARE</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Setting</span>
-            <p><strong>Parallel experts</strong> branched from $\theta_0$ and merged without joint retraining.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Focus</span>
-            <p>Compose skills (or unlearn) via weight-vector arithmetic resolving sign conflicts.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">Merging combines changes from a shared starting model. Opposing updates can cancel one another.</p>
         <div class="grid-2" style="gap:18px;">
           <div class="card blue">
             <h3>Core Mechanisms</h3>
@@ -1771,26 +1423,17 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Mirzadeh, S. I., Farajtabar, M., Gorur, D., Pascanu, R., &amp; Ghasemzadeh, H. (2020). Linear Mode Connectivity in Multitask and Continual Learning. ICLR 2021. · Wortsman, M., et al. (2022). Model Soups. ICML 2022. · Ilharco, G., et al. (2023). Editing Models with Task Arithmetic. ICLR 2023. · Yadav, P., et al. (2023). TIES-Merging: Resolving Interference When Merging Models. NeurIPS 2023. · Yu, L., et al. (2024). Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch (DARE). ICML 2024.</div>
-        <div class="num">26</div>
+        <div class="num">24</div>
       </div>
       <div class="speaker-note">Model merging shifted continual learning from "avoid breaking weights while training sequentially" to "train isolated branches from the same checkpoint and resolve conflicts mathematically afterward."</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
+      <div class="slide-kicker">Inner Loop · Section 1 · Combining replay and model merging</div>
       <h2 class="slide-title">Industry Continual Pretraining (CPT) Recipes: WSD, Replay Mixes &amp; Branch-Merge</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label teal">Setting</span>
-            <p>Updating 8B–671B LLMs (<strong>Llama, Qwen, DeepSeek, Gemma</strong>) on 10B–1T+ fresh tokens.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Production Recipe</span>
-            <p>Skip EWC/GPM for <strong>WSD + 10–50% Replay + Bin-Packing + Branch-Merge</strong>.</p>
-          </div>
-        </div>
+        <p style="font-size:18px;line-height:1.4">Continual pretraining can combine replay of earlier data with merging of separately trained models.</p>
         <div class="grid-3">
           <div class="card teal">
             <h3>1. WSD Schedule</h3>
@@ -1823,108 +1466,34 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Hu, S., et al. (2024). MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (Warmup-Stable-Decay). arXiv:2404.06395. · Ibrahim, A., et al. (2024). Simple and Scalable Strategies to Continually Pre-train Large Language Models. Transactions on Machine Learning Research (TMLR 2024).</div>
-        <div class="num">27</div>
+        <div class="num">25</div>
       </div>
       <div class="speaker-note">This slide bridges academia and real production engineering: if you are hired to continually pretrain a 70B LLM on legal or multilingual data tomorrow, you don't compute a diagonal Fisher matrix—you run WSD with a 20–30% general replay mix and merge specialized branches.</div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Regularization-Based Approaches</div>
-      <h2 class="slide-title">Regularization-Based Continual Learning: Mapping Seven Technical Branches</h2>
+      <div class="slide-kicker">Inner Loop · Section 1 · Method comparison</div>
+      <h2 class="slide-title">Regularization-Based Model · Six method branches</h2>
       <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <table class="academic compact">
-          <thead>
-            <tr><th style="width:17%;">Branch</th><th style="width:20%;">Setting</th><th style="width:20%;">Anchor</th><th style="width:21%;">2024–2026 SOTA</th><th style="width:22%;">Bottleneck</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>1. Regularization</strong></td><td>Task-IL, 0 replay</td><td><strong>EWC</strong> ('17), VCL</td><td>Online EWC, KL-RLHF</td><td>Fails Class-IL</td></tr>
-            <tr><td><strong>2. Replay</strong></td><td>Class-IL, buffer</td><td>iCaRL, DGR, GEM</td><td><strong>DER++</strong>, CLS-ER, <strong>CPT Replay</strong></td><td>Privacy &amp; FLOPs</td></tr>
-            <tr><td><strong>3. Nullspace</strong></td><td>0 replay, shared</td><td>OGD, <strong>GPM</strong> ('21)</td><td><strong>O-LoRA</strong> ('23), InfLoRA ('24)</td><td>Rank saturation</td></tr>
-            <tr><td><strong>4. Modular/Prompts</strong></td><td>Frozen net</td><td>PNN, HAT, HyperNet</td><td><strong>L2P, DualPrompt, CODA</strong></td><td>Routing errors</td></tr>
-            <tr><td><strong>5. Plasticity</strong></td><td>Perpetual streams</td><td>Shrink-Perturb</td><td><strong>CBP (Nature '24)</strong>, Hessian ('26)</td><td>No retention alone</td></tr>
-            <tr><td><strong>6. Surgical Edit</strong></td><td>100s–3K facts</td><td>ROME, MEMIT, MEND</td><td>WISE ('24), <strong>AlphaEdit ('25)</strong></td><td>Weak multi-hop</td></tr>
-            <tr class="highlight"><td><strong>7. Merging</strong></td><td>Parallel experts</td><td>Mode Conn., Task Arith</td><td><strong>TIES, DARE, WSD-Merge</strong></td><td>Caps at ~3–5 merges</td></tr>
-          </tbody>
+      <div class="slide-body stack" style="font-size:19px;line-height:1.45">
+
+        <table class="academic" style="font-size:16.5px;line-height:1.35">
+          <thead><tr><th style="width:23%">Method branch</th><th style="width:32%">How it works</th><th style="width:20%">Examples</th><th>What can go wrong?</th></tr></thead>
+          <tbody><tr><td><strong>1. Regularization</strong></td><td>Penalize changes to important weights or outputs.</td><td>EWC, SI, LwF</td><td>New outputs can still outrank old ones.</td></tr>
+<tr><td><strong>2. Replay</strong></td><td>Train on old examples alongside new ones.</td><td>iCaRL, GEM, DER++</td><td>Stored examples can become stale.</td></tr>
+<tr><td><strong>3. Subspace projection</strong></td><td>Remove update directions that affect protected features.</td><td>GPM, O-LoRA, AlphaEdit</td><td>Fewer directions remain for new learning.</td></tr>
+<tr><td><strong>4. Modules and prompts</strong></td><td>Select dedicated parameters or prompts for an input.</td><td>PNN, HAT, L2P</td><td>The router can select the wrong module.</td></tr>
+<tr><td><strong>5. Plasticity renewal</strong></td><td>Refresh units that contribute little to the model.</td><td>Shrink &amp; Perturb, CBP</td><td>Renewal can erase useful features.</td></tr>
+
+<tr><td><strong>6. Model merging</strong></td><td>Combine updates from separately trained models.</td><td>Task arithmetic, TIES, DARE</td><td>Updates can conflict or cancel out.</td></tr></tbody>
         </table>
-        <div class="callout navy">
-          <strong>Next — Section 2 (Meta-Learning):</strong> Instead of adapting a fixed optimizer, what if we <strong>meta-train the learning rule itself</strong>?
-        </div>
+        <div class="lineage-bar">Can we learn the update rule itself from earlier sequences of tasks?</div>
       </div>
       <div class="slide-footer">
         <div class="cite"></div>
-        <div class="num">28</div>
+        <div class="num">26</div>
       </div>
-      <div class="speaker-note">That completes Part 1. Now we move cleanly into Part 2: Meta-Learning.</div>
-    </section>
-
-<section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 1 · Synthesis</div>
-      <h2 class="slide-title">Section 1 Synthesis: From Defending Shared Weights to Subspace Isolation</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <div class="callout navy" style="font-size:15px;">
-          <strong>Synthesis:</strong> Continual learning shifted from defending monolithic shared weights to <strong>geometric/modular isolation, branch-merge, and active plasticity renewal</strong>.
-        </div>
-        <div class="svg-wrap" style="margin:6px 0;">
-          <svg viewBox="0 0 1140 165" width="1140" height="165" xmlns="http://www.w3.org/2000/svg">
-            <defs><marker id="ml1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/></marker></defs>
-            <rect x="8" y="16" width="204" height="132" rx="3" fill="#f8fafc" stroke="#1b365d" stroke-width="2"/>
-            <text x="110" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#1b365d">1. Constrain Shared θ</text>
-            <text x="110" y="60" text-anchor="middle" font-size="11" fill="#334155">EWC ('17 ) · LwF · SI</text>
-            <text x="110" y="76" text-anchor="middle" font-size="11" fill="#334155">MAS · VCL ('18)</text>
-            <text x="110" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8b1e24">Wall: Fails Class-IL;</text>
-            <text x="110" y="117" text-anchor="middle" font-size="10.5" fill="#8b1e24">accumulates stiffness</text>
-            <line x1="214" y1="82" x2="236" y2="82" stroke="#1b365d" stroke-width="2.2" marker-end="url(#ml1)"/>
-
-            <rect x="240" y="16" width="204" height="132" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
-            <text x="342" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#1b365d">2. Rehearse Past Data</text>
-            <text x="342" y="60" text-anchor="middle" font-size="11" fill="#334155">iCaRL · DGR · GEM ('17)</text>
-            <text x="342" y="76" text-anchor="middle" font-size="11" fill="#334155">ER · DER++ · CLS-ER</text>
-            <text x="342" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e3c">Wins Class-IL &amp; CPT</text>
-            <text x="342" y="117" text-anchor="middle" font-size="10.5" fill="#8b1e24">Wall: Privacy &amp; replay cost</text>
-            <line x1="446" y1="82" x2="468" y2="82" stroke="#1b365d" stroke-width="2.2" marker-end="url(#ml1)"/>
-
-            <rect x="472" y="16" width="204" height="132" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-            <text x="574" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#1b365d">3. Orthogonal Nullspace</text>
-            <text x="574" y="60" text-anchor="middle" font-size="11" fill="#334155">OGD · GPM ('21) · TRGP</text>
-            <text x="574" y="76" text-anchor="middle" font-size="11" fill="#334155">O-LoRA · AlphaEdit ('25)</text>
-            <text x="574" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e3c">Zero-replay ΔW·X<tspan baseline-shift="sub" font-size="75%">A</tspan> = 0</text>
-            <text x="574" y="117" text-anchor="middle" font-size="10.5" fill="#8b1e24">Wall: Finite rank fills up</text>
-            <line x1="678" y1="82" x2="700" y2="82" stroke="#1b365d" stroke-width="2.2" marker-end="url(#ml1)"/>
-
-            <rect x="704" y="16" width="204" height="132" rx="3" fill="#f8fafc" stroke="#1b365d" stroke-width="2"/>
-            <text x="806" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#1b365d">4. Freeze + Modularize</text>
-            <text x="806" y="60" text-anchor="middle" font-size="11" fill="#334155">PNN · HAT · CL-HyperNet</text>
-            <text x="806" y="76" text-anchor="middle" font-size="11" fill="#334155">L2P · DualPrompt · TIES</text>
-            <text x="806" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e3c">0 forgetting on frozen net</text>
-            <text x="806" y="117" text-anchor="middle" font-size="10.5" fill="#8b1e24">Wall: Routing &amp; merge cap</text>
-            <line x1="910" y1="82" x2="932" y2="82" stroke="#1b365d" stroke-width="2.2" marker-end="url(#ml1)"/>
-
-            <rect x="936" y="16" width="196" height="132" rx="3" fill="#f8fafc" stroke="#1b365d" stroke-width="2.4"/>
-            <text x="1034" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#1b365d">5. Renew + Branch CPT</text>
-            <text x="1034" y="60" text-anchor="middle" font-size="11" fill="#334155">CBP (Nature '24) · Hessian</text>
-            <text x="1034" y="76" text-anchor="middle" font-size="11" fill="#334155">Industry WSD + Replay +</text>
-            <text x="1034" y="92" text-anchor="middle" font-size="11" fill="#334155">Isolate &amp; Merge Experts</text>
-            <text x="1034" y="117" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e3c">Plasticity + Scale.</text>
-          </svg>
-        </div>
-        <div class="grid-2" style="gap:18px;">
-          <div class="card white">
-            <h3>What Drove Every Pivot</h3>
-            <p class="small">Each failure triggered the next branch: EWC failed Class-IL $\to$ Replay; privacy/cost $\to$ Nullspace (GPM/O-LoRA/AlphaEdit); rank saturation $\to$ Modular/Merging; lost trainability $\to$ CBP &amp; WSD.</p>
-          </div>
-          <div class="card green">
-            <h3>Role in the Unified Framework</h3>
-            <p class="small"><strong>Inner Loop (Regime D):</strong> Approximates sequential Bayesian filtering via curvature priors (EWC/VCL), replay (DER++), nullspaces (GPM/AlphaEdit), and plasticity renewal (CBP).</p>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer">
-        <div class="cite"></div>
-        <div class="num">29</div>
-      </div>
-      <div class="speaker-note">Here is the distilled Main Line of Part 1: notice how every single historical branch is a direct response to the concrete engineering failure of the previous stage.</div>
+      <div class="speaker-note">Compare mechanisms and limitations across the six branches. The next section asks how to learn the adaptation rule itself.</div>
     </section>
 
 <section class="slide divider-slide">
@@ -1934,7 +1503,7 @@
       <div class="part-question">How can we meta-learn the inner adaptation operator $\mathcal{A}_\theta$—or amortize the posterior predictive $\Pr(\mathcal{D}_n' \mid \mathcal{D}_{1:n})$ directly across task distributions?</div>
       <div class="slide-footer">
         <div class="cite"></div>
-        <div class="num">30</div>
+        <div class="num">27</div>
       </div>
       <div class="speaker-note">Part 2 gives each of the four meta-learning families its own dedicated slides, ending with an honest look at where meta-learning lives in industry today.</div>
     </section>
@@ -1968,7 +1537,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Hospedales, T., Antoniou, A., Micaelli, P., &amp; Storkey, A. (2022). Meta-Learning in Neural Networks: A Survey. IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 44(9), 5149–5169. · Beck, J., et al. (2023). A Survey of Meta-Reinforcement Learning. arXiv:2301.08028.</div>
-        <div class="num">31</div>
+        <div class="num">28</div>
       </div>
     </section>
 
@@ -1997,7 +1566,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Weng, L. (2018). Meta-Learning: Learning to Learn Fast. Lil'Log. · Beck, J., Vuorio, R., Liu, E. Z., Xiong, Z., Zintgraf, L., Finn, C., &amp; Whiteson, S. (2023). A Survey of Meta-Reinforcement Learning. arXiv:2301.08028.</div>
-        <div class="num">32</div>
+        <div class="num">29</div>
       </div>
       <div class="speaker-note">This taxonomy table anchors Part 2: every single one of these four classic families has a dedicated slide next, showing both its classical wins and its practical scaling limits.</div>
     </section>
@@ -2046,7 +1615,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Finn, C., Abbeel, P., &amp; Levine, S. (2017). Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (MAML). Proceedings of the 34th International Conference on Machine Learning (ICML 2017), PMLR 70, 1126–1135.</div>
-        <div class="num">33</div>
+        <div class="num">30</div>
       </div>
       <div class="speaker-note">That two-task scalar example makes MAML unforgettable: never average tasks in slow training when a fast adaptation step exists.</div>
     </section>
@@ -2085,7 +1654,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Finn, C., Abbeel, P., &amp; Levine, S. (2017). Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks. ICML 2017. · Raghu, A., Raghu, M., Bengio, S., &amp; Vinyals, O. (2020). Rapid Learning or Feature Reuse? Towards Understanding the Effectiveness of MAML. ICLR 2020.</div>
-        <div class="num">34</div>
+        <div class="num">31</div>
       </div>
     </section>
 
@@ -2129,7 +1698,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Riemer, M., Cases, I., Ajemian, R., Liu, M., Rish, I., Tu, Y., &amp; Tesauro, G. (2019). Learning to Learn without Forgetting by Maximizing Transfer and Minimizing Interference (MER). ICLR 2019. · Javed, K., &amp; White, M. (2019). Meta-Learning Representations for Continual Learning (OML). NeurIPS 2019. · Beaulieu, S., et al. (2020). Learning to Continually Learn (ANML). ECAI 2020. · Gupta, G., Yadav, K., &amp; Paull, L. (2020). Look-ahead Meta Learning for Continual Learning (La-MAML). NeurIPS 2020.</div>
-        <div class="num">35</div>
+        <div class="num">32</div>
       </div>
       <div class="speaker-note">Ask students to name the part that stays fixed during online prediction updates in the OML example. Then draw two sparse vectors that activate the same coordinate. Sparsity alone cannot protect the earlier prediction.</div>
     </section>
@@ -2148,71 +1717,34 @@
         <tr><td>(1, 0)</td><td>1</td><td>+0.40</td><td>Both inputs use the same single feature.</td></tr></tbody></table>
         <div class="lineage-bar"><strong>Does the change help?</strong> A higher score helps an old positive example under logistic loss and hurts a negative one.</div>
       </div>
-      <div class="slide-footer"><div class="cite">Worked example for a linear predictor. Related work · Javed &amp; White (2019). <a href="https://papers.nips.cc/paper/8458-meta-learning-representations-for-continual-learning.pdf">Meta-Learning Representations for Continual Learning</a>. NeurIPS.</div><div class="num">36</div></div>
+      <div class="slide-footer"><div class="cite">Worked example for a linear predictor. Related work · Javed &amp; White (2019). <a href="https://papers.nips.cc/paper/8458-meta-learning-representations-for-continual-learning.pdf">Meta-Learning Representations for Continual Learning</a>. NeurIPS.</div><div class="num">33</div></div>
       <div class="speaker-note">Draw the old feature vector horizontally. For the middle row, project the new vector onto that axis and multiply 0.6 by 0.4. The old score rises by 0.24. Ask whether this helps a negative example. Under logistic loss it hurts.</div>
     </section>
 
 <section class="slide airy">
       <div class="slide-kicker">Inner Loop · Section 2 · Meta-Learning-Based Approaches</div>
-      <h2 class="slide-title">What can a new classifier recover after forgetting?</h2>
+      <h2 class="slide-title">How does a model use memory to make a prediction?</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <p>After each task, freeze the encoder. Evaluate the existing classifier on the old task, then fit a fresh linear classifier (a probe) on the frozen features. Test both on the same held-out examples.</p>
-        <div class="card blue"><h3>What happened on ImageNet?</h3>
-        <p>Davari et al. trained a ResNet-18 on ImageNet, then fine-tuned it on Scenes, CUB and Flowers in sequence. The original classifier lost substantial ImageNet accuracy. A fresh probe showed a smaller decline, and the gap between fine-tuning and Learning without Forgetting narrowed.</p></div>
-        <table class="academic"><thead><tr><th>Existing classifier</th><th>Fresh probe vs. its own baseline</th><th>Interpretation</th></tr></thead>
-        <tbody><tr><td>Accuracy falls</td><td>Holds steady</td><td>A new linear classifier can still recover the old labels.</td></tr>
-        <tr><td>Accuracy falls</td><td>Also falls</td><td>The old labels have become harder to decode linearly.</td></tr>
-        <tr><td>Accuracy holds steady</td><td>Improves</td><td>The existing classifier may miss useful new features.</td></tr></tbody></table>
-        <div class="lineage-bar"><strong>Evaluation only</strong> Keep the labeled probe set and fitting budget fixed. Never feed probe updates back into the learner.</div>
-      </div>
-      <div class="slide-footer"><div class="cite">Davari et al. (2022). <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Davari_Probing_Representation_Forgetting_in_Supervised_and_Unsupervised_Continual_Learning_CVPR_2022_paper.pdf">Probing Representation Forgetting in Supervised and Unsupervised Continual Learning</a>. CVPR, Fig. 1 and §4.1.</div><div class="num">37</div></div>
-      <div class="speaker-note">Define a probe as a fresh linear classifier fit after freezing the encoder. Compare each probe against its own baseline using identical fitting data and budget. Ask what a rotation of the representation could do to the old classifier.</div>
-    </section>
-
-<section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 2 · Meta-Learning-Based Approaches</div>
-      <h2 class="slide-title">Metric &amp; Episodic Memory: Matching Nets, ProtoNets, and NEC</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Special Problem Setting</span>
-            <p><strong>1–5 shot vision</strong> (Matching/ProtoNets) &amp; <strong>Atari RL</strong> (NEC) where SGD is too slow.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Main Focus</span>
-            <p><strong>Zero-backprop 1-shot adaptation</strong> via embedding/$Q$ dictionaries and $k$-NN lookup.</p>
-          </div>
-        </div>
-        <div class="grid-2" style="gap:18px;">
-          <div class="card blue">
-            <h3>Theory &amp; Core Equations</h3>
-            <div class="eq-box" style="font-size:13.5px;">
-              $$\text{ProtoNets:}\;\; c_k = \frac{1}{|S_k|}\sum_{(x_i,y_i)\in S_k} f_\theta(x_i), \quad p_\theta(y=k\mid x) = \frac{\exp(-d(f_\theta(x), c_k))}{\sum_{k'} \exp(-d(f_\theta(x), c_{k'}))}$$
-              $$\text{NEC (DND):}\;\; Q(s,a) = \sum_{i\in \text{TopK}(h)} w_i Q_i, \quad w_i = \frac{k(h, h_i)}{\sum_j k(h, h_j)}, \quad k(h, h_i) = \frac{1}{\|h-h_i\|_2^2 + \delta}$$
-            </div>
-            <p class="small" style="margin-top:4px;"><strong>Matching ('16):</strong> Cosine support attention. <strong>NEC ('17):</strong> DND stores $(h_i, Q_i)$, updated via $Q_i \leftarrow Q_i + \alpha(Q^{(N)} - Q_i)$.</p>
-          </div>
-          <div class="card green">
-            <h3>Practice &amp; Trade-Offs</h3>
-            <ul class="clean compact">
-              <li><strong>10×+ Atari Efficiency:</strong> Beats DQN/A3C early; one episode updates $Q(s,a)$ without weight forgetting.</li>
-              <li><strong>Memory &amp; Drift:</strong> Linear storage needs LRU/FAISS; degrades if embeddings $h$ drift.</li>
-              <li><strong>2026 Heir:</strong> Direct parent of <strong>JitRL (ICML '26)</strong> using KL-optimal logit modulation.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lineage-bar">
-          <span class="l-tag green">Following Works</span>
-          <strong>Matching</strong> ('16) $\to$ <strong>ProtoNets/NEC</strong> ('17) $\to$ <strong>kNN-LM</strong> ('20) &amp; <strong>RAG</strong> $\to$ <strong>JitRL</strong> ('26).
-        </div>
+        <p style="font-size:20px;line-height:1.45">A learned encoder turns an input into a feature vector. To predict, the model compares that vector with stored vectors. New evidence can change the next prediction before the encoder takes another gradient step.</p>
+        <table class="academic" style="font-size:18px;line-height:1.4">
+          <thead><tr><th style="width:24%">Method</th><th style="width:29%">What it stores</th><th>How it predicts</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:12px"><strong>Matching Networks</strong></td><td>One vector and label per example</td><td>Give more similar examples more weight. Add the weights for each label and choose the largest total.</td></tr>
+            <tr><td style="padding:12px"><strong>Prototypical Networks</strong><br>(ProtoNets)</td><td>One prototype per class, the mean of its example vectors</td><td>Compare the query with each class mean. Predict the class with the nearest mean.</td></tr>
+            <tr><td style="padding:12px"><strong>Neural Episodic Control</strong><br>(NEC)</td><td>A separate memory for each action, pairing past state vectors with estimated returns</td><td>For each action, find similar past states and average their returns by similarity. The result estimates the action’s value.</td></tr>
+          </tbody>
+        </table>
+        <div class="eq-box" style="padding:10px 15px">$$\underbrace{Q(s,a)}_{\text{value of action }a\text{ in state }s}
+          =\sum_{i\in\mathcal N_a(s)}\;\underbrace{w_i}_{\text{weight}}\;\times\;\underbrace{Q_i}_{\text{stored value}},
+          \qquad \sum_{i\in\mathcal N_a(s)} w_i=1$$</div>
+        <p style="font-size:17px"><strong>Reading the NEC equation.</strong> $\mathcal N_a(s)$ contains the nearest entries in action $a$’s memory. Closer states get more weight. Compare the resulting values across actions.</p>
       </div>
       <div class="slide-footer">
-        <div class="cite">Vinyals, O., Blundell, C., Lillicrap, T., Kavukcuoglu, K., &amp; Wierstra, D. (2016). Matching Networks for One Shot Learning. NeurIPS 2016. · Snell, J., Swersky, K., &amp; Zemel, R. (2017). Prototypical Networks for Few-shot Learning. NeurIPS 2017. · Pritzel, A., Uria, B., Srinivasan, S., Badia, A. P., Vinyals, O., Hassabis, D., Wierstra, D., &amp; Blundell, C. (2017). Neural Episodic Control. ICML 2017. · Khandelwal, U., Levy, O., Jurafsky, D., Zettlemoyer, L., &amp; Lewis, M. (2020). Generalization through Memorization: Nearest Neighbor Language Models (kNN-LM). ICLR 2020.</div>
-        <div class="num">38</div>
+        <div class="cite" style="font-size:12px"><a href="https://arxiv.org/abs/1606.04080">Vinyals et al. (2016), Matching Networks</a> · <a href="https://arxiv.org/abs/1703.05175">Snell et al. (2017), Prototypical Networks</a> · <a href="https://proceedings.mlr.press/v70/pritzel17a.html">Pritzel et al. (2017), Neural Episodic Control</a></div>
+        <div class="num">34</div>
       </div>
-      <div class="speaker-note">Notice how kNN-LM (2020), RAG, and JitRL (2026) all descend from this exact non-parametric metric/episodic gene.</div>
+      <div class="speaker-note">Ask what happens when one new labeled example arrives. Matching Networks gains another vote. ProtoNets updates the mean for that class. NEC instead receives experience from taking an action. Its differentiable neural dictionary uses a state vector as the key and an estimate of discounted future reward as the value. Hold the action fixed while reading the equation, then repeat the lookup for other actions. The memory can change quickly even while the encoder learns more slowly. If the encoder changes substantially, older keys may become stale.</div>
     </section>
 
 <section class="slide airy">
@@ -2262,7 +1794,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Duan, Y., Schulman, J., Chen, X., Bartlett, P. L., Sutskever, I., &amp; Abbeel, P. (2016). RL²: Fast Reinforcement Learning via Slow Reinforcement Learning. arXiv:1611.02779. · Wang, J. X., Kurth-Nelson, Z., Tirumala, D., Soyer, H., Leibo, J. Z., Munos, R., Blundell, C., Kumaran, D., &amp; Botvinick, M. (2016). Learning to Reinforcement Learn. arXiv:1611.05763.</div>
-        <div class="num">39</div>
+        <div class="num">35</div>
       </div>
       <div class="speaker-note">Look closely at Table 2 from Duan et al. (2016): RL² beats OPSRL at n=10, 25, 50 via learned meta-priors, then reverses at n=75 and n=100 because a fixed-width RNN vector cannot hold long-horizon tabular memory.</div>
     </section>
@@ -2298,7 +1830,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Duan, Y., Schulman, J., Chen, X., Bartlett, P. L., Sutskever, I., &amp; Abbeel, P. (2016). RL²: Fast Reinforcement Learning via Slow Reinforcement Learning. arXiv:1611.02779.</div>
-        <div class="num">40</div>
+        <div class="num">36</div>
       </div>
     </section>
 
@@ -2348,7 +1880,7 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Laskin, M., Wang, L., Oh, J., Parisotto, E., Spencer, S., Steigerwald, R., Strouse, D., Hansen, S., Filos, A., Brooks, E., Gazeau, M., Sahni, H., Singh, S., &amp; Mnih, V. (2023). In-context Reinforcement Learning with Algorithm Distillation. International Conference on Learning Representations (ICLR 2023). · Lee, J. N., et al. (2023). Supervised Pretraining Can Learn In-Context Reinforcement Learning (DPT). NeurIPS 2023.</div>
-        <div class="num">41</div>
+        <div class="num">37</div>
       </div>
       <div class="speaker-note">Algorithm Distillation is a huge conceptual bridge: it proved you don't need fragile online meta-RL gradients to acquire an in-context optimizer—offline next-token prediction over ordered improvement trajectories suffices.</div>
     </section>
@@ -2386,60 +1918,78 @@
       </div>
       <div class="slide-footer">
         <div class="cite">Laskin, M., Wang, L., Oh, J., Parisotto, E., Spencer, S., Steigerwald, R., Strouse, D., Hansen, S., Filos, A., Brooks, E., Gazeau, M., Sahni, H., Singh, S., &amp; Mnih, V. (2023). In-context Reinforcement Learning with Algorithm Distillation. International Conference on Learning Representations (ICLR 2023).</div>
-        <div class="num">42</div>
+        <div class="num">38</div>
       </div>
     </section>
 
 <section class="slide airy">
-      <div class="slide-kicker">Inner Loop · Section 2 · Meta-Learning-Based Approaches</div>
-      <h2 class="slide-title">Amortized Parameter Updates: L2L ('16), HyperNetworks ('17) &amp; HyperTuning ('23)</h2>
+      <div class="slide-kicker">Inner Loop · Section 2 · Amortized parameter updates · 1 of 5</div>
+      <h2 class="slide-title">What can a model learn about updating another model?</h2>
       <div class="slide-rule"></div>
       <div class="slide-body stack">
-        <div class="setting-strip">
-          <div>
-            <span class="field-label">Special Problem Setting</span>
-            <p>Learned optimizers (L2L) or generating Transformer weights/LoRAs in <strong>one forward pass</strong>.</p>
-          </div>
-          <div>
-            <span class="field-label amber">Main Focus</span>
-            <p>Replace full-weight generation with <strong>amortized low-rank LoRA &amp; prefix generation</strong>.</p>
-          </div>
-        </div>
-        <div class="grid-2" style="gap:18px;">
-          <div class="card blue">
-            <h3>History &amp; Core Mechanisms</h3>
-            <div class="eq-box" style="font-size:13.8px;">
-              $$\text{L2L ('16):}\;\; \theta_{t+1} = \theta_t + g_\phi(\nabla_\theta \mathcal{L}_t, h_t)$$
-              $$\text{HyperNet ('17):}\;\; \Delta W = G_\phi(c), \qquad \text{LLM ('22–'26):}\;\; (A_c, B_c) = G_\phi(c)$$
-            </div>
-            <ul class="clean compact" style="margin-top:4px;">
-              <li><strong>L2L ('16) &amp; VeLO ('22):</strong> LSTM optimizers; VeLO scaled to 4,000 TPU-months.</li>
-              <li><strong>HyperNetworks ('17):</strong> Auxiliary net emits CNN/RNN weights from context.</li>
-              <li><strong>Neural Processes ('18):</strong> Amortized Bayesian meta-learning over function priors.</li>
-            </ul>
-          </div>
-          <div class="card green">
-            <h3>Early LLM Bridge (2022–2023)</h3>
-            <ul class="clean compact">
-              <li><strong>Hyperdecoders ('22):</strong> Input-conditioned T5 bottleneck adapters.</li>
-              <li><strong>HyperTuning (ICML '23):</strong> Few-shot LoRA/prefix generation—zero test-time backprop.</li>
-              <li><strong>Bridge to Sec. 5:</strong> Validated on T5/FLAN; launched <strong>T2L/D2L, SHINE &amp; vSFT</strong>.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="lineage-bar">
-          <span class="l-tag purple">Following Works</span>
-          <strong>L2L</strong> ('16) $\to$ <strong>VeLO</strong> ('22) &amp; <strong>ZO-Finetuner</strong> ('26); <strong>HyperNets</strong> ('17) $\to$ <strong>HyperTuning</strong> ('23) $\to$ <strong>Sec. 5</strong>.
-        </div>
+        <p style="font-size:20px;line-height:1.45">Algorithm Distillation learns to predict the next action from a history. We can also train a network to predict a <strong>change to another network’s weights</strong>. What information should it use?</p><table class="academic" style="font-size:18px;line-height:1.4"><thead><tr><th>Method</th><th>What the learner sees</th><th>What it produces</th><th>When it runs</th></tr></thead><tbody><tr><td style="padding:11px 10px;font-weight:600;">Learned optimizer</td><td style="padding:11px 10px;">Current gradients and a record of earlier steps</td><td style="padding:11px 10px;">A change to the current weights</td><td style="padding:11px 10px;">At each optimization step</td></tr>
+<tr><td style="padding:11px 10px;font-weight:600;">Hypernetwork</td><td style="padding:11px 10px;">A code describing a layer, input or task</td><td style="padding:11px 10px;">Weights for another network</td><td style="padding:11px 10px;">When the code changes</td></tr>
+<tr><td style="padding:11px 10px;font-weight:600;">HyperTuning</td><td style="padding:11px 10px;">A few labeled examples of a new task</td><td style="padding:11px 10px;">A small set of task parameters</td><td style="padding:11px 10px;">Once per demonstration set, if cached</td></tr></tbody></table>
+        <div class="lineage-bar" style="font-size:18px;line-height:1.4"><strong>Why call this amortized?</strong> Training the update rule costs time up front. Many later tasks can reuse it. A learned optimizer still needs gradients on each new task.</div>
       </div>
-      <div class="slide-footer">
-        <div class="cite">Andrychowicz, M., et al. (2016). Learning to Learn by Gradient Descent by Gradient Descent. NeurIPS 2016. · Ha, D., Dai, A., &amp; Le, Q. V. (2017). HyperNetworks. ICLR 2017. · Garnelo, M., et al. (2018). Neural Processes. ICML Workshop 2018. · Metz, L., et al. (2022). VeLO: Training Versatile Learned Optimizers by Scaling Up. arXiv:2211.09760. · Ivison, H., &amp; Peters, M. E. (2022). Hyperdecoders. EMNLP 2022. · Phang, J., et al. (2023). HyperTuning: Toward Adapting Large Language Models without Back-propagation. ICML 2023.</div>
-        <div class="num">43</div>
-      </div>
-      <div class="speaker-note">Notice VeLO (Metz et al. 2022) and HyperTuning (Phang et al. 2023): these two papers show the exact boundary where classical meta-learning scaled up to industrial-scale learned optimizers and pretrained LLM adapter generation.</div>
+      <div class="slide-footer"><div class="cite" style="font-size:12px"><a href="https://arxiv.org/abs/1606.04474">Andrychowicz et al. (2016), Learning to Learn by Gradient Descent by Gradient Descent</a> · <a href="https://arxiv.org/abs/1609.09106">Ha, Dai &amp; Le (2017), HyperNetworks</a> · <a href="https://proceedings.mlr.press/v202/phang23a/phang23a.pdf">Phang et al. (ICML 2023), HyperTuning</a></div><div class="num">39</div></div>
+      <div class="speaker-note">Start with the output column. Ask whether the output describes a step or a set of parameters. HyperTuning is a specific use of a hypernetwork. Here amortization refers to sharing the cost of learning how to adapt. It does not guarantee faster inference.</div>
     </section>
 
-<section class="slide airy">
+    <section class="slide airy">
+      <div class="slide-kicker">Inner Loop · Section 2 · Amortized parameter updates · 2 of 5</div>
+      <h2 class="slide-title">Learned optimizers choose the next step from the gradient</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:20px;line-height:1.45">At step $t$, the model has weights $\theta_t$ and loss $L_t$. Compute its gradient $g_t=\nabla_{\theta_t}L_t$. A second network uses that gradient and its memory $h_t$ to propose an update.</p><div class="eq-box">$$(\Delta_t,h_{t+1})=m_\phi(g_t,h_t) \qquad \theta_{t+1}=\theta_t+\Delta_t$$</div><table class="academic" style="font-size:18px;line-height:1.4"><thead><tr><th>Stage</th><th>What changes</th><th>How to judge the result</th></tr></thead><tbody><tr><td style="padding:11px 10px;font-weight:600;">Inner optimization</td><td style="padding:11px 10px;">The optimizer changes the model weights and updates its memory.</td><td style="padding:11px 10px;">Measure the model’s losses over successive steps.</td></tr>
+<tr><td style="padding:11px 10px;font-weight:600;">Outer training</td><td style="padding:11px 10px;">Train the optimizer parameters $\phi$ across many optimization runs.</td><td style="padding:11px 10px;">Favor update rules that reduce loss over the training trajectory.</td></tr></tbody></table>
+        <div class="lineage-bar" style="font-size:18px;line-height:1.4"><strong>From L2L to VeLO.</strong> L2L shares a recurrent rule across individual weights. VeLO adds a recurrent network for each tensor that guides a small network acting on individual weights.</div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:12px"><a href="https://arxiv.org/abs/1606.04474">Andrychowicz et al. (2016), Learning to Learn by Gradient Descent by Gradient Descent</a> · <a href="https://arxiv.org/abs/2211.09760">Metz et al. (2022), VeLO</a></div><div class="num">40</div></div>
+      <div class="speaker-note">Write a conventional gradient step beside the equation. A fixed learning rate makes the step proportional to the negative gradient. In learning to learn, or L2L, the recurrent optimizer can also use its history. The outer loop trains the update rule. At deployment the rule can stay fixed while the target model still computes gradients.</div>
+    </section>
+
+    <section class="slide airy">
+      <div class="slide-kicker">Inner Loop · Section 2 · Amortized parameter updates · 3 of 5</div>
+      <h2 class="slide-title">Hypernetworks generate weights from a conditioning signal</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:20px;line-height:1.45">A hypernetwork $G_\phi$ takes a code $c$ and generates weights $W_c$. The target network $f$ uses those weights to process an input $x$. Training teaches the generator which weights work for each code.</p><div class="eq-box">$$\underbrace{c}_{\text{condition}}\;\xrightarrow{\ G_\phi\ }\;\underbrace{W_c}_{\text{generated weights}}\qquad\qquad \underbrace{f(x;W_c)}_{\text{target model prediction}}$$</div><table class="academic" style="font-size:18px;line-height:1.4"><thead><tr><th>Condition</th><th>Generated parameters</th><th>What can be reused?</th></tr></thead><tbody><tr><td style="padding:11px 10px;font-weight:600;">Layer identifier</td><td style="padding:11px 10px;">A layer’s weight matrix in a static hypernetwork</td><td style="padding:11px 10px;">The same weights can serve many inputs.</td></tr>
+<tr><td style="padding:11px 10px;font-weight:600;">Current input</td><td style="padding:11px 10px;">Hyperdecoders generate adapters for the decoder from the encoder output.</td><td style="padding:11px 10px;">A new input generally requires new adapter parameters.</td></tr>
+<tr><td style="padding:11px 10px;font-weight:600;">Task demonstrations</td><td style="padding:11px 10px;">HyperTuning generates parameters shared by a task.</td><td style="padding:11px 10px;">Many queries can use the same generated parameters.</td></tr></tbody></table>
+        <div class="lineage-bar" style="font-size:18px;line-height:1.4"><strong>Related idea.</strong> Neural Processes also summarize observations, but condition a predictor on a latent representation without requiring it to generate weights.</div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:12px"><a href="https://arxiv.org/abs/1609.09106">Ha, Dai &amp; Le (2017), HyperNetworks</a> · <a href="https://arxiv.org/abs/1807.01622">Garnelo et al. (2018), Neural Processes</a> · <a href="https://aclanthology.org/2022.findings-emnlp.124/">Ivison &amp; Peters (2022), Hyperdecoders</a> · <a href="https://proceedings.mlr.press/v202/phang23a/phang23a.pdf">Phang et al. (ICML 2023), HyperTuning</a></div><div class="num">41</div></div>
+      <div class="speaker-note">Point to the two networks. The generator creates parameters and the target model produces the prediction. Ask what changes when the user supplies a new query but the demonstrations stay fixed. That distinction explains the difference between instance-specific and task-specific adaptation.</div>
+    </section>
+
+    <section class="slide airy">
+      <div class="slide-kicker">Inner Loop · Section 2 · Amortized parameter updates · 4 of 5</div>
+      <h2 class="slide-title">HyperTuning turns a few demonstrations into a reusable adapter</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:20px;line-height:1.45">Split a task into demonstrations $D$ and separate queries. A trained generator reads $D$ once. A frozen language model then answers each query using the generated parameters.</p><div class="eq-box">$$D \xrightarrow{\ \text{generator}\ } \text{task parameters}\qquad\qquad W_D=W_0+B_D A_D \quad\text{(LoRA)}$$</div><table class="academic" style="font-size:18px;line-height:1.4"><thead><tr><th>What the generator produces</th><th>Where it enters the model</th><th>What stays fixed</th></tr></thead><tbody><tr><td style="padding:11px 10px;font-weight:600;">Low-rank adaptation (LoRA)</td><td style="padding:11px 10px;">Two thin matrices $A_D$ and $B_D$ modify a linear layer through their product.</td><td style="padding:11px 10px;">The original weight matrix $W_0$ stays frozen.</td></tr>
+<tr><td style="padding:11px 10px;font-weight:600;">Attention prefixes</td><td style="padding:11px 10px;">Extra keys and values give the attention layers task-specific information.</td><td style="padding:11px 10px;">The original attention weights stay frozen.</td></tr></tbody></table><p style="font-size:20px;line-height:1.45">During training, errors on the separate queries teach the generator which parameters to produce. On a new task, generation alone can supply the adapter.</p>
+        <div class="lineage-bar" style="font-size:18px;line-height:1.4"><strong>What can still go wrong?</strong> If the demonstrations leave the task ambiguous, every query can inherit the same mistake.</div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:12px"><a href="https://proceedings.mlr.press/v202/phang23a/phang23a.pdf">Phang et al. (ICML 2023), HyperTuning</a> · Sections 2–3</div><div class="num">42</div></div>
+      <div class="speaker-note">Keep the query outside the demonstration set. The task adapter can be cached. A second query needs another language-model forward pass, but no additional adaptation step. The low-rank expression absorbs any scaling factor into the two matrices. Further fine-tuning is optional and is a separate experimental condition.</div>
+    </section>
+
+    <section class="slide airy">
+      <div class="slide-kicker">Inner Loop · Section 2 · Amortized parameter updates · 5 of 5</div>
+      <h2 class="slide-title">How well did generated adapters transfer to unseen tasks?</h2>
+      <div class="slide-rule"></div>
+      <div class="slide-body stack">
+        <p style="font-size:20px;line-height:1.45">Phang and colleagues evaluated T5-Large on eight held-out P3 development benchmarks. The table compares the reported average scores. Higher is better.</p><table class="academic" style="font-size:18px;line-height:1.4"><thead><tr><th>Adaptation method</th><th>Multitask baseline</th><th>Generated from examples</th><th>Difference</th></tr></thead><tbody><tr><td style="padding:11px 10px;font-weight:600;">Prefix tuning</td><td style="padding:11px 10px;">49.7</td><td style="padding:11px 10px;"><strong>54.6</strong></td><td style="padding:11px 10px;">+4.9 points</td></tr>
+<tr><td style="padding:11px 10px;font-weight:600;">LoRA</td><td style="padding:11px 10px;">45.5</td><td style="padding:11px 10px;"><strong>53.3</strong></td><td style="padding:11px 10px;">+7.8 points</td></tr></tbody></table><p style="font-size:20px;line-height:1.45"><strong>How close was the strongest baseline?</strong> A fully multitask-trained T5 given the examples in its input scored <strong>55.4</strong>. The generated prefix came within 0.8 points while allowing the task parameters to be reused.</p>
+        <div class="lineage-bar" style="font-size:18px;line-height:1.4"><strong>What the comparison measures.</strong> These scores measure transfer to unseen tasks. To measure forgetting, we would also need to retest earlier tasks after each update.</div>
+      </div>
+      <div class="slide-footer"><div class="cite" style="font-size:12px"><a href="https://proceedings.mlr.press/v202/phang23a/phang23a.pdf">Phang et al. (ICML 2023), HyperTuning</a> · Table 1, T5-Large, P3 held-out development tasks. HyperT5 rows exclude further fine-tuning.</div><div class="num">43</div></div>
+      <div class="speaker-note">Compare within each row first. The baseline columns correspond to T5-MTF Prefix and T5-MTF LoRA. The generated models are HyperT5-Prefix and HyperT5-LoRA. The 55.4 comparison is T5-MTF-Few-shot. These means do not establish a latency advantage. Ask which costs change as more queries share one adapter, then connect the discussion to Section 5.</div>
+    </section>
+
+    <section class="slide airy">
       <div class="slide-kicker">Inner Loop · Section 2 · Meta-Learning-Based Approaches</div>
       <h2 class="slide-title">Where meta-learning actually lives in modern AI industry</h2>
       <div class="slide-rule"></div>
@@ -3310,7 +2860,7 @@
         <div class="cite">Katharopoulos, A., Vyas, A., Pappas, N., &amp; Fleuret, F. (2020). Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention. ICML 2020. · Wang, K. A., Shi, J., &amp; Fox, E. B. (2025). Test-Time Regression: A Unifying Framework for Designing Sequence Models with Associative Memory. arXiv:2501.12352.</div>
         <div class="num">64</div>
       </div>
-    <div class="speaker-note">Ask what has to persist when the next ticket arrives. Separate the cost of storing a sequence from the cost of updating a fixed-size state. The router will now receive two conflicting instructions for the same key.</div>
+    <div class="speaker-note">Compare the storage cost of keeping the full sequence with updating a fixed-size memory.</div>
     </section>
 
 <section class="slide airy">
@@ -3837,7 +3387,7 @@
         <div class="cite">Schlag, I., Irie, K., &amp; Schmidhuber, J. (2021). Linear Transformers Are Secretly Fast Weight Programmers. ICML 2021. · Yang, S., Wang, B., Zhang, Y., Shen, Y., &amp; Kim, Y. (2024). Parallelizing Linear Transformers with the Delta Rule over Sequence Length. NeurIPS 2024. · Yang, S., Kautz, J., &amp; Hatamizadeh, A. (2025). Gated Delta Networks: Improving Mamba2 with Delta Rule. ICLR 2025. · Peng, B., et al. (2025). RWKV-7 "Goose" with Expressive Dynamic State Evolution. arXiv:2503.14456.</div>
         <div class="num">75</div>
       </div>
-      <div class="speaker-note">Point to the prediction error in the delta rule. For a unit key, full write rate and no decay, the new value replaces the old one along that key. Ask what happens to an orthogonal key, then try the scalar exercise.</div>
+      <div class="speaker-note">Identify the prediction error and the write rate in the delta rule. What happens when the current prediction is already correct?</div>
     </section>
 
 <section class="slide airy">
@@ -4852,7 +4402,7 @@
         <div class="cite">Charakorn, R., Cetin, E., Uesaka, T., &amp; Lange, R. T. (2026). Doc-to-LoRA: Learning to Instantly Internalize Contexts. Sakana AI, arXiv:2602.15902.</div>
         <div class="num">98</div>
       </div>
-      <div class="speaker-note">Trace the path from a policy document to an adapter. Ask who records its version and removes the stale adapter. Test with the source document absent and the adapter enabled, then disabled. A new session alone need not clear loaded weights.</div>
+      <div class="speaker-note">Compare the same queries with the adapter enabled and disabled after removing the source document.</div>
     </section>
 
 <section class="slide airy">
@@ -5505,7 +5055,7 @@
         <div class="cite">Clune, J. (2019). AI-GAs. · Shumailov, I., et al. (2024). AI models collapse when trained on recursively generated data. Nature, 631, 755–759. · Yao, S. (2025). The Second Half. · Silver, D., &amp; Sutton, R. S. (2025). Welcome to the Era of Experience.</div>
         <div class="num">113</div>
       </div>
-    <div class="speaker-note">Ask who selected the practice tickets and who wrote the scoring rule. Separate an edit to the task distribution from an edit to the routing model. Keep the release test independent of both.</div>
+    <div class="speaker-note">Distinguish changes to the training distribution from changes to the model. Keep an independent evaluation set.</div>
     </section>
 
 <section class="slide airy">
@@ -5942,7 +5492,7 @@
         <div class="cite">Yuan, W., et al. (2024). Self-Rewarding Language Models. ICML 2024. · Wang, T., et al. (2024). Self-Taught Evaluators. Meta AI, arXiv:2408.02666. · Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., &amp; Gal, Y. (2024). AI models collapse when trained on recursively generated data. Nature, 631, 755–759.</div>
         <div class="num">123</div>
       </div>
-    <div class="speaker-note">Suppose the same system writes a return policy and grades its own answers. Ask for a mistake both steps could share. A separate reviewer can check destinations against real resolutions on unseen tickets.</div>
+    <div class="speaker-note">How could a generator and an evaluator share the same error? Identify an independent source of feedback.</div>
     </section>
 
 <section class="slide airy">
@@ -6619,7 +6169,7 @@
         <div class="cite"></div>
         <div class="num">139</div>
       </div>
-      <div class="speaker-note">Give pairs one minute to choose a method under a no-storage rule. Ask which state survives a restart and what evidence would make them change their choice. Keep the method matrix available as a reference.</div>
+      <div class="speaker-note">Choose a method based on available data, memory and compute. Specify how to measure retention and adaptation.</div>
     </section>
 
 <section class="slide ultra-dense">
@@ -6631,7 +6181,7 @@
           <div class="card">
             <ul class="clean compact">
               <li><strong>Two-Loop Framework &amp; Foundations:</strong> Grossberg (1987); McCloskey &amp; Cohen (1989); Ratcliff (1990); McClelland et al. CLS (1995); French (1999); Ortega et al. Sequential Strategies (2019); Clune AI-GAs (2019); <strong>Müller et al. PFNs (ICLR 2022)</strong>; Xie et al. Bayesian ICL (ICLR 2022); Shumailov et al. Model Collapse (<em>Nature</em> 2024); <strong>Dherin et al. Learning Without Training (2025)</strong>; Yao, <em>The Second Half</em> (2025); Patel, Continual Learning Essays (2025); Silver &amp; Sutton, <em>Era of Experience</em> (2025).</li>
-              <li><strong>Section 1 · Regularization-Based Approaches:</strong> van de Ven &amp; Tolias (2019/2022); <strong>Kirkpatrick et al. EWC (PNAS 2017; NeurIPS 2026 Sejnowski–Hinton Prize)</strong>; Li &amp; Hoiem LwF (2017); Zenke SI (2017); Aljundi MAS (2018); Schwarz (2018); Nguyen VCL (2018); Rebuffi iCaRL (2017); Shin DGR (2017); Lopez-Paz GEM (2017); Chaudhry A-GEM (2019); Rolnick ER (2019); <strong>Buzzega DER++ (NeurIPS 2020)</strong>; Arani CLS-ER (2022); Zeng OWM (2019); Farajtabar OGD (2020); <strong>Saha GPM (ICLR 2021)</strong>; Lin TRGP (2022); Wang O-LoRA (2023); Liang InfLoRA (2024); Rusu PNN (2016); Mallya PackNet (2018); Serrà HAT (2018); Wortsman SupSup (2020); von Oswald CL-HyperNets (2020); Wang L2P/DualPrompt (2022); Smith CODA (2023); Ash Shrink &amp; Perturb (2020); Nikishin (2022); Lyle (2023); Sokar ReDo (2023); <strong>Dohare et al. CBP (<em>Nature</em> 2024)</strong>; He Hessian (ICLR 2026); Mitchell MEND (2022); Meng ROME/MEMIT (2022/2023); Wang WISE (2024); <strong>Fang AlphaEdit (ICLR 2025)</strong>; Mirzadeh (2021); Wortsman Soups (2022); Ilharco Task Arithmetic (2023); Yadav TIES (2023); Yu DARE (2024); Hu WSD / Ibrahim CPT (2024).</li>
+              <li><strong>Section 1 · Regularization-Based Model</strong> — van de Ven &amp; Tolias (2019/2022); <strong>Kirkpatrick et al. EWC (PNAS 2017; NeurIPS 2026 Sejnowski–Hinton Prize)</strong>; Li &amp; Hoiem LwF (2017); Zenke SI (2017); Aljundi MAS (2018); Schwarz (2018); Nguyen VCL (2018); Rebuffi iCaRL (2017); Shin DGR (2017); Lopez-Paz GEM (2017); Chaudhry A-GEM (2019); Rolnick ER (2019); <strong>Buzzega DER++ (NeurIPS 2020)</strong>; Arani CLS-ER (2022); Zeng OWM (2019); Farajtabar OGD (2020); <strong>Saha GPM (ICLR 2021)</strong>; Lin TRGP (2022); Wang O-LoRA (2023); Liang InfLoRA (2024); Rusu PNN (2016); Mallya PackNet (2018); Serrà HAT (2018); Wortsman SupSup (2020); von Oswald CL-HyperNets (2020); Wang L2P/DualPrompt (2022); Smith CODA (2023); Ash Shrink &amp; Perturb (2020); Nikishin (2022); Lyle (2023); Sokar ReDo (2023); <strong>Dohare et al. CBP (<em>Nature</em> 2024)</strong>; He Hessian (ICLR 2026); Mitchell MEND (2022); Meng ROME/MEMIT (2022/2023); Wang WISE (2024); <strong>Fang AlphaEdit (ICLR 2025)</strong>; Mirzadeh (2021); Wortsman Soups (2022); Ilharco Task Arithmetic (2023); Yadav TIES (2023); Yu DARE (2024); Hu WSD / Ibrahim CPT (2024).</li>
               <li><strong>Section 2 · Meta-Learning-Based Approaches:</strong> Weng (2018); Hospedales (2022); Beck (2023); Vinyals Matching Nets (2016); Snell ProtoNets (2017); <strong>Finn MAML (ICML 2017)</strong>; Raghu ANIL (2020); Nichol Reptile (2018); Riemer MER (2019); Javed OML (2019); Beaulieu ANML (2020); Gupta La-MAML (2020); <strong>Pritzel NEC (ICML 2017)</strong>; Khandelwal kNN-LM (2020); <strong>Duan RL² (2016)</strong>; Wang (2016); Mishra SNAIL (2018); Chen DT (2021); <strong>Laskin Algorithm Distillation (ICLR 2023)</strong>; Lee DPT (2023); Andrychowicz L2L (2016); Metz VeLO (2022); Ha HyperNetworks (2017); Garnelo NPs (2018); Ivison Hyperdecoders (2022); Phang HyperTuning (2023).</li>
             </ul>
           </div>
@@ -6649,82 +6199,6 @@
         <div class="cite"></div>
         <div class="num">140</div>
       </div>
-    </section>
-
-
-    <section class="slide airy lesson-case">
-      <div class="slide-kicker">Class exercise · Support ticket routing · 1 of 5</div>
-      <h2 class="slide-title">Which queue should get this ticket?</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <p style="font-size:29px;line-height:1.45">“I sent my headphones back last week. Why does the charge still appear on my card?”</p>
-        <table class="academic" style="font-size:21px"><thead><tr><th>When</th><th>Available queues</th><th>Routing policy</th></tr></thead>
-          <tbody><tr><td style="padding:14px 12px;">Last month</td><td style="padding:14px 12px;">Billing, Shipping</td><td style="padding:14px 12px;">Billing handled all refund questions.</td></tr><tr><td style="padding:14px 12px;">This month</td><td style="padding:14px 12px;">Billing, Shipping, Returns</td><td style="padding:14px 12px;">Returns handles refunds for returned items. Billing still handles duplicate charges.</td></tr></tbody>
-        </table>
-        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Which two tickets would you test together to catch a routing mistake?</strong></div>
-      </div>
-      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">141</div></div>
-      <div class="speaker-note">Take a vote before reading the policy aloud. Route this ticket to Returns. Pair it with a duplicate charge for an item the customer kept, which still belongs to Billing. The new rule changes the correct label on some tickets. Keep those apart from unchanged cases when measuring forgetting.</div>
-    </section>
-
-    <section class="slide airy lesson-case">
-      <div class="slide-kicker">Class exercise · Support ticket routing · 2 of 5</div>
-      <h2 class="slide-title">Did the update make the router better?</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <p style="font-size:22px;line-height:1.45">Each row uses the same 100 held-out tickets before and after the update. The first two rows contain only tickets whose correct destination stayed the same.</p>
-        <table class="academic" style="font-size:21px"><thead><tr><th>Correctly routed tickets</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
-          <tbody><tr><td style="padding:14px 12px;">Billing</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 90%,transparent 90%);width:21%;border-right:4px solid white">90</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 70%,transparent 70%);width:21%;border-right:4px solid white">70</td><td style="padding:14px 12px;">−20</td></tr><tr><td style="padding:14px 12px;">Shipping</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 80%,transparent 80%);width:21%;border-right:4px solid white">80</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 75%,transparent 75%);width:21%;border-right:4px solid white">75</td><td style="padding:14px 12px;">−5</td></tr><tr><td style="padding:14px 12px;">Returns under the new policy</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 0%,transparent 0%);width:21%;border-right:4px solid white">0</td><td style="padding:14px 12px;background:linear-gradient(to right,#dce8f4 90%,transparent 90%);width:21%;border-right:4px solid white">90</td><td style="padding:14px 12px;">+90</td></tr></tbody>
-        </table>
-        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>What happened to accuracy across all 300 tickets? What happened on the 200 unchanged tickets?</strong></div>
-      </div>
-      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">142</div></div>
-      <div class="speaker-note">Give pairs 60 seconds. Across all tickets the score rises from 170/300 to 235/300, or 56.7% to 78.3%. On unchanged tickets it falls from 170/200 to 145/200, or 85% to 72.5%. The old router could never predict Returns. Score both versions against the new policy. This measures a drop from a baseline, which may differ from peak-to-final forgetting.</div>
-    </section>
-
-    <section class="slide airy lesson-case">
-      <div class="slide-kicker">Class exercise · Support ticket routing · 3 of 5</div>
-      <h2 class="slide-title">What survived the update?</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <p style="font-size:22px;line-height:1.45">Test both classifiers on the same 100 Billing and 100 Shipping tickets. Give each probe the same separate training set and budget. Count any Returns prediction as an error.</p>
-        <table class="academic" style="font-size:21px"><thead><tr><th>Accuracy on unchanged tickets</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
-          <tbody><tr><td style="padding:14px 12px;">Router in service</td><td style="padding:14px 12px;">85%</td><td style="padding:14px 12px;">72.5%</td><td style="padding:14px 12px;">−12.5 points</td></tr><tr><td style="padding:14px 12px;">Fresh linear probe</td><td style="padding:14px 12px;">92%</td><td style="padding:14px 12px;">91%</td><td style="padding:14px 12px;">−1 point</td></tr></tbody>
-        </table>
-        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Would you retrain the encoder first? Name a cheaper experiment and one conclusion these results cannot support.</strong></div>
-      </div>
-      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">143</div></div>
-      <div class="speaker-note">Ask one pair to argue for retraining and another to challenge them. Try refitting the classifier on approved training data, then test all queues on independent examples. The probe suggests much of the useful signal remains accessible. It cannot prove the encoder stayed unchanged or that a one-point gap is reliable. Check whether the probe had fewer possible outputs than the router.</div>
-    </section>
-
-    <section class="slide airy lesson-case">
-      <div class="slide-kicker">Class exercise · Support ticket routing · 4 of 5</div>
-      <h2 class="slide-title">How should memory handle a correction?</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <p style="font-size:22px;line-height:1.45">For one refund key, let +1 mean Billing and −1 mean Returns. Memory starts at zero. The first instruction writes +1 and the correction writes −1.</p>
-        <table class="academic" style="font-size:21px"><thead><tr><th>Update rule</th><th>After the first write</th><th>After the correction</th></tr></thead>
-          <tbody><tr><td style="padding:14px 12px;">Add the incoming value</td><td style="padding:14px 12px;">0 + 1 = 1</td><td style="padding:14px 12px;">1 + (−1) = 0</td></tr><tr><td style="padding:14px 12px;">Add the prediction error</td><td style="padding:14px 12px;">0 + (1 − 0) = 1</td><td style="padding:14px 12px;">1 + (−1 − 1) = −1</td></tr></tbody>
-        </table>
-        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Repeat the correction once more. Which memory stays at the requested value? What would happen if the correction were wrong?</strong></div>
-      </div>
-      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">144</div></div>
-      <div class="speaker-note">Write the two final states on the board. Repeating the correction moves the additive state from zero to −1. The error update adds zero and stays at −1. A false correction also overwrites a valid rule. Ask who can authorize policy changes. This scalar example assumes one unit key, a write rate of one and no decay.</div>
-    </section>
-
-    <section class="slide airy lesson-case">
-      <div class="slide-kicker">Class exercise · Support ticket routing · 5 of 5</div>
-      <h2 class="slide-title">Would you release the new router?</h2>
-      <div class="slide-rule"></div>
-      <div class="slide-body stack">
-        <p style="font-size:22px;line-height:1.45">The team requires at least 80% accuracy on unchanged tickets and 85% on Returns. It also forbids retaining raw customer tickets for training.</p>
-        <table class="academic" style="font-size:21px"><thead><tr><th>Release check</th><th>Required</th><th>Updated router</th></tr></thead>
-          <tbody><tr><td style="padding:14px 12px;">Billing and Shipping combined</td><td style="padding:14px 12px;">At least 80%</td><td style="padding:14px 12px;">145 of 200</td></tr><tr><td style="padding:14px 12px;">Returns</td><td style="padding:14px 12px;">At least 85%</td><td style="padding:14px 12px;">90 of 100</td></tr></tbody>
-        </table>
-        <div class="lineage-bar" style="font-size:21px;line-height:1.45"><strong>Give a release decision, a permitted change to the router and an independent test that could change your decision.</strong></div>
-      </div>
-      <div class="slide-footer"><div class="cite" style="font-size:13px">Fictional classroom example · All counts and scores are illustrative.</div><div class="num">145</div></div>
-      <div class="speaker-note">Hold the release. The old queues score 72.5%, below 80%, while Returns reaches 90%. At least 15 more correct old routes would meet the threshold on this set. Try a versioned policy instruction with synthetic contrast pairs, then obtain a fresh independent audit under both thresholds. Keep raw customer text out of training.</div>
     </section>
   </div><!-- /#deck-scaler -->
 </div><!-- /#stage -->
@@ -6750,7 +6224,7 @@
 <div id="controls">
   <div class="ctrl-group">
     <button class="ctrl-btn" id="btn-prev" title="Previous Slide (←)">← Prev</button>
-    <span id="slide-counter">01 / 145</span>
+    <span id="slide-counter">01 / 140</span>
     <button class="ctrl-btn" id="btn-next" title="Next Slide (→)">Next →</button>
   </div>
   <div class="ctrl-group" style="color:#94a3b8; font-size:12px;">
@@ -6779,7 +6253,7 @@
   const overviewGrid = document.getElementById('overview-grid');
 
 
-  const lesson = [1,141,3,4,10,142,11,15,35,36,37,143,64,75,144,98,113,123,139,145].map(n=>n-1);
+  const lesson = [1,3,4,10,13,32,33,64,75,98,113,123,139].map(n=>n-1);
   const teach=document.getElementById('teach');
   let teaching=false, idx=0;
   function step(delta) {
