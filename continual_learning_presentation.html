@@ -5647,15 +5647,15 @@ hack）</strong>、<strong>OOD
       <div class="stack">
         <div class="eq-box compact" style="font-size:15.2px;">
           $$\begin{aligned}
-          \mathcal{L}_{\mathrm{val}}(\theta - \eta g_x) &amp;= \mathcal{L}_{\mathrm{val}}(\theta) - \eta\, g_v^\top g_x + \tfrac{\eta^2}{2}\, g_x^\top H_{\mathrm{val}}\, g_x + O(\eta^3) \\[3pt]
+          Q_\lambda(z) &amp;\propto W_\lambda(z)\, P(z), \quad H(Q_\lambda)\!\uparrow,\; W_\lambda(z)\!\uparrow,\; Q_1 = P \\[4pt]
           \Delta(x) &amp;:= \mathcal{L}_{\mathrm{val}}(\theta) - \mathcal{L}_{\mathrm{val}}(\theta - \eta g_x) \approx \eta\, g_v^\top g_x
           \end{aligned}$$
-          <div style="font-size:12.2px;color:#475569;margin-top:6px;">$U(\theta,x)=\theta-\eta g_x,\quad g_v=\nabla_\theta\mathcal{L}_{\mathrm{val}}(\theta),\quad g_x=\nabla_\theta\mathcal{L}(\theta,x),\quad H_{\mathrm{val}}=\nabla_\theta^2\mathcal{L}_{\mathrm{val}}(\theta)$</div>
+          <div style="font-size:12.2px;color:#475569;margin-top:6px;">$\lambda\in[0,1]$: stage; $W_\lambda(z)\in[0,1]$: sample weight; $g_x=\nabla_\theta\mathcal{L}(\theta,x),\; g_v=\nabla_\theta\mathcal{L}_{\mathrm{val}}(\theta)$</div>
         </div>
         <ul class="clean">
-          <li><strong>Homotopy (Bengio '09):</strong> Smooth non-convex basins easy $\to$ hard ($Q_\lambda \to P$).</li>
-          <li><strong>Learning Progress (Oudeyer '07):</strong> Track rate of improvement, not static hardness.</li>
-          <li><strong>Gradient Alignment ($g_v^\top g_x$):</strong> Transfer depends on direction, not pass rate.</li>
+          <li><strong>Homotopy (Bengio '09):</strong> Reweight target $P$ via $Q_\lambda \propto W_\lambda P$ from easy low-entropy support to $P$.</li>
+          <li><strong>Learning Progress (Oudeyer '07):</strong> Track rate of improvement $\Delta(x)$, not static hardness.</li>
+          <li><strong>Gradient Alignment ($g_v^\top g_x$):</strong> Transfer depends on gradient direction, not scalar pass rate.</li>
         </ul>
       </div>
 
@@ -5699,8 +5699,10 @@ hack）</strong>、<strong>OOD
     <div class="num">116</div>
   </div>
   <aside class="speaker-note" data-meta="课程学习 Motivation：为什么难度 $\neq$ 可学习性（05:10 – 07:00）"><blockquote>
-<p><em>讲台提示：先用底部“大模型刷榜演进”破题，再带同学走完两行泰勒展开，最后指右图红点说明为什么
-50% 通过率不等于好题。</em></p>
+<p><em>讲台提示：先用底部“大模型刷榜演进”破题，再讲清 Bengio ’09 的
+<span class="math inline">\(Q_\lambda\)</span>
+定义与一阶学习进展近似，最后指右图红点说明为什么 50%
+通过率不等于好题。</em></p>
 </blockquote>
 <p>Section 6
 的出发点非常直观：如果对题库均匀采样，模型要么把算力浪费在已经全会的简单题上，要么在完全做不出来的难题上一直拿
@@ -5711,36 +5713,47 @@ hack）</strong>、<strong>OOD
 <strong>SWE-bench</strong>，再到现在的<strong>前沿数学</strong>——每当模型把当前榜单刷饱和、掉进左侧“Too
 Easy 零梯度区”，社区就必须拿出下一级更难的可验证基准，把前沿重新拉回
 ZPD。</p>
-<p>理论上，Bengio 在 2009
-年把课程学习类比成优化里的<strong>同伦连续法</strong>——从简单分布 <span
-class="math inline">\(Q_\lambda\)</span> 平滑过渡到目标分布 <span
-class="math inline">\(P\)</span>，帮 SGD 绕开糟糕的局部极小值；Oudeyer
-(’07) 则指出真正该最大化的是单步<strong>学习进展</strong> <span
-class="math inline">\(\Delta(x)\)</span>。我们用两行 Taylor
-展开就能把这件事看透：设模型在任务 <span
-class="math inline">\(x\)</span> 上做一步小步长 SGD 更新 <span
-class="math inline">\(U(\theta, x) = \theta - \eta g_x\)</span>（其中
-<span class="math inline">\(g_x = \nabla_\theta \mathcal{L}(\theta,
+<p>理论上，Bengio 等人在 ICML 2009
+把课程学习形式化为优化里的<strong>同伦连续法（Homotopy /
+Continuation）</strong>——用一组随训练进度 <span
+class="math inline">\(\lambda \in [0, 1]\)</span> 演化的训练分布 <span
+class="math inline">\(Q_\lambda\)</span>，从简单分布平滑过渡到真实目标分布
+<span class="math inline">\(P\)</span>，帮助 SGD
+绕开糟糕的局部极小值。具体而言，<span
+class="math inline">\(Q_\lambda\)</span> 是对目标分布 <span
+class="math inline">\(P(z)\)</span> 的<strong>加权分布</strong>：</p>
+<p><span class="math display">\[Q_\lambda(z) \propto W_\lambda(z)\,
+P(z), \qquad H(Q_\lambda)\uparrow, \quad W_\lambda(z)\uparrow, \quad
+Q_1(z) = P(z)\]</span></p>
+<p>这里 <span class="math inline">\(W_\lambda(z) \in [0, 1]\)</span>
+是样本权重函数，满足三条条件：（1）早期 <span
+class="math inline">\(\lambda\)</span> 较小时只给简单样本较高权重，随着
+<span class="math inline">\(\lambda\)</span> 增大，分布的<strong>熵
+<span class="math inline">\(H(Q_\lambda)\)</span>
+单调递增</strong>（覆盖样本越来越广、越来越难）；（2）对每个样本 <span
+class="math inline">\(z\)</span>，权重 <span
+class="math inline">\(W_\lambda(z)\)</span> 随 <span
+class="math inline">\(\lambda\)</span>
+单调不减（逐步引入难题而不丢弃基础题）；（3）到训练后期 <span
+class="math inline">\(\lambda = 1\)</span> 时 <span
+class="math inline">\(W_1(z) =
+1\)</span>，训练分布平滑收敛回真实目标分布 <span
+class="math inline">\(Q_1 = P\)</span>。</p>
+<p>进一步看，Oudeyer (’07)
+指出外循环真正该最大化的是单步<strong>学习进展（Learning
+Progress）</strong> <span
+class="math inline">\(\Delta(x)\)</span>。对验证损失在当前参数 <span
+class="math inline">\(\theta\)</span> 处做一阶泰勒展开（记 <span
+class="math inline">\(g_x = \nabla_\theta \mathcal{L}(\theta,
 x)\)</span>，<span class="math inline">\(g_v = \nabla_\theta
-\mathcal{L}_{\mathrm{val}}(\theta)\)</span>，<span
-class="math inline">\(H_{\mathrm{val}} = \nabla_\theta^2
-\mathcal{L}_{\mathrm{val}}(\theta)\)</span>），把验证损失在 <span
-class="math inline">\(\theta\)</span> 处展开：</p>
-<p><span class="math display">\[\mathcal{L}_{\mathrm{val}}(\theta - \eta
-g_x) = \mathcal{L}_{\mathrm{val}}(\theta) - \eta\, g_v^\top g_x +
-\frac{\eta^2}{2}\, g_x^\top H_{\mathrm{val}}\, g_x +
-O(\eta^3)\]</span></p>
-<p>代入单步进展 <span class="math inline">\(\Delta(x) :=
+\mathcal{L}_{\mathrm{val}}(\theta)\)</span>）：</p>
+<p><span class="math display">\[\Delta(x) :=
 \mathcal{L}_{\mathrm{val}}(\theta) - \mathcal{L}_{\mathrm{val}}(\theta -
-\eta g_x)\)</span>，前后两项 <span
-class="math inline">\(\mathcal{L}_{\mathrm{val}}(\theta)\)</span>
-抵消，小步长下忽略高阶项就得到：</p>
-<p><span class="math display">\[\Delta(x) \approx \eta\, g_v^\top
-g_x\]</span></p>
-<p>这个式子说明两件事：<strong>一阶上</strong>，一道题能不能帮模型泛化，取决于训练梯度与验证梯度的<strong>内积方向
-<span class="math inline">\(g_v^\top
-g_x\)</span></strong>；<strong>二阶上</strong>，Hessian
-曲率项限制了安全步长。</p>
+\eta g_x) \approx \eta\, g_v^\top g_x\]</span></p>
+<p>这个一阶式子非常直观：一道题能不能真正帮模型泛化，核心取决于它的训练梯度
+<span class="math inline">\(g_x\)</span> 和验证集梯度 <span
+class="math inline">\(g_v\)</span> 的<strong>内积方向 <span
+class="math inline">\(g_v^\top g_x\)</span></strong> 是否对齐。</p>
 <p>再看右图 ZPD 曲线最底下那个<strong>红点</strong>：很多人习惯用“50%
 通过率”来定义好题，但这并不严谨。一道题意含糊或者单元测试不稳定的题，通过率同样稳稳落在
 50%，但它的梯度方向是杂乱的，甚至与泛化方向相反（<span
