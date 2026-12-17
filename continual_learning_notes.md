@@ -1,7 +1,7 @@
 # Continual Learning: A Two-Loop Framework (1987–2026)
-**Companion Guide to the 140-Slide Lecture Deck**
+**Companion Guide to the 138-Slide Lecture Deck**
 
-- **PDF Slides:** [continual_learning_presentation.pdf](continual_learning_presentation.pdf) (140 pages, 16:9 widescreen)
+- **PDF Slides:** [continual_learning_presentation.pdf](continual_learning_presentation.pdf) (138 pages, 16:9 widescreen)
 - **Interactive HTML Source:** [continual_learning_presentation.html](continual_learning_presentation.html)
 
 ---
@@ -14,13 +14,13 @@
 
 2. **Outer Loop & Inner–Outer Co-Evolution (Sections 6–9):**
    - **Section 6 · Task, Environment & Reward Synthesis:** Fixed learner/trainer; outer loop constructs problem queues, executable simulator environments, and reward functions (`Bengio`, `PAIRED`, `PLR`, `OMNI-EPIC`, `Eureka`, `DAPO`, `Nemotron-Cascade`).
-   - **Section 7 · Self-Play, Bootstrapping & Self-Evaluators:** Model generates its own on-policy solutions, puzzles, and judges $(\mathcal{D}_i, \mathcal{D}_i')$ (`AlphaZero`, `STaR`, `ReST-EM`, `Self-Rewarding LMs`, `Self-Taught Evaluators`, `Model Collapse`, `Voyager`, `AZR`, `R-Zero`).
-   - **Section 8 · Code, Harness & Algorithm Self-Modification:** Rewrites external programs, tools, and kernels (`agent.py`, FlashAttention) directly—improving even with frozen weights $\theta$ (`Gödel Machine`, `FunSearch`, `ADAS`, `Darwin Gödel Machine`, `AlphaEvolve`, `SIM/CPE`).
-   - **Section 9 · Coupled Inner–Outer Co-Evolution:** Jointly optimizes outer test-time search, consensus, self-edits, or verbal critiques *and* inner parameter updates $\theta$ (`TTRL`, `TTT-Discover`, `Oak`, `SEAL`, `ParametricSkills`, `vSFT`, `Hope`).
+   - **Section 7 · Self-Play, Bootstrapping & Self-Evaluators:** Model generates its own on-policy solutions, puzzles, and judges $(\mathcal{D}_i, \mathcal{D}_i')$ (Absolute Zero, R-Zero, self-generated judges and model collapse).
+   - **Section 8 · Code, Harness & Algorithm Self-Modification:** Rewrites external programs, tools, and kernels (`agent.py`, FlashAttention) directly—improving even with frozen weights $\theta$ (FunSearch, DGM, AlphaEvolve, Dream-RSI, RRSI, SIM and Seed).
+   - **Section 9 · Coupled Inner–Outer Co-Evolution:** Examines how test-time feedback changes model weights and how agents learn from experience (TTRL, TTT-Discover and Oak).
 
 ---
 
-## 2. Lecture Structure (140 Slides Total)
+## 2. Lecture Structure (138 Slides Total)
 
 - **Slides 1–7** cover motivation, the problem setting, the two-loop framework, course structure and historical foundations.
 - **Inner Loop (Sections 1–5):**
@@ -32,11 +32,11 @@
   - **4. TTT, SSM, and Linear Attention** (Slides 63–85, ordered **TTT → SSM → Linear Attention**)
   - **5. Weight-Space Models** (Slides 86–111)
 - **Outer Loop & Co-Evolution (Sections 6–9):**
-  - **Opening & Four-Design Taxonomy** (Slides 112–113)
-  - **6. Task, Environment & Reward Synthesis** (Slides 114–121)
-  - **7. Self-Play, Bootstrapping & Self-Evaluators** (Slides 122–126)
+  - **Opening & Four-Design Taxonomy** (Slides 112–114)
+  - **6. Task, Environment & Reward Synthesis** (Slides 115–122)
+  - **7. Self-Play, Bootstrapping & Self-Evaluators** (Slides 123–126)
   - **8. Code, Harness & Algorithm Self-Modification** (Slides 127–133)
-  - **9. Coupled Inner–Outer Co-Evolution** (Slides 134–137)
-  - **Sections 6–9 Synthesis** (Slide 138)
+  - **9. Coupled Inner–Outer Co-Evolution** (Slides 134–135)
+  - **Sections 6–9 Synthesis** (Slide 136)
 - **Reference (Section 10):**
-  - **10. Method Selection Matrix & Complete Bibliography** (Slides 139–140)
+  - **10. Method Selection Matrix & Complete Bibliography** (Slides 137–138)

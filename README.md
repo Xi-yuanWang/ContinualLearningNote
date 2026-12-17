@@ -1,12 +1,14 @@
 # Continual Learning: A Two-Loop Framework
 
-A 140-slide lecture presentation covering continual learning, meta-learning, in-context adaptation, test-time training (TTT), state-space models (SSMs), linear attention, weight-space models, curriculum learning, self-play, and recursive self-improvement (1987–2026).
+A 138-slide lecture presentation covering continual learning, meta-learning, in-context adaptation, test-time training (TTT), state-space models (SSMs), linear attention, weight-space models, curriculum learning, self-play, and recursive self-improvement (1987–2026).
 
 ## Files
 
+Slides 112–136 incorporate Shijia’s [standalone outer-loop presentation](https://github.com/Xi-yuanWang/ContinualLearningNote/blob/b756f2b4c13d96f53bc1ae1dc42849496c7fb6c6/outer_loop/Outer-Loop.html). Press **N** in the HTML deck to read the Chinese speaker notes.
+
 Press **T** in the HTML deck to start a 13-slide class or return to regular navigation. The [teaching plan](continual_learning_teaching_plan.md) includes a 90-minute seminar and a 45-minute option. The [classroom PDF](continual_learning_class.pdf) follows the teaching order.
 
-- **[continual_learning_presentation.pdf](continual_learning_presentation.pdf)** — Print-ready 140-page 16:9 widescreen PDF (`1280×720`) with vector KaTeX math typography and inline SVG diagrams.
+- **[continual_learning_presentation.pdf](continual_learning_presentation.pdf)** — Print-ready 138-page 16:9 widescreen PDF (`1280×720`) with vector KaTeX math typography and inline SVG diagrams.
 - **[continual_learning_presentation.html](continual_learning_presentation.html)** — Single HTML5 + CSS + inline SVG + KaTeX source file (open directly in any modern browser: `←`/`→` navigate, `G` overview grid, `N` speaker notes, `F` fullscreen).
 
 ---
@@ -42,9 +44,9 @@ When training data, tasks, or evaluation setups are not fixed, the outer loop co
 | Section | Outer-Loop Design | Concrete Artifact Edited & Representative Works |
 | :--- | :--- | :--- |
 | **6. Task, Environment & Reward Synthesis** | Fixed System, Evolving Data | Shapes task queues, simulator environments, and reward functions (`Elman`, `Bengio`, `POET`, `PAIRED`, `PLR`, `OMNI-EPIC`, `Eureka`, `DAPO`, `Nemotron-Cascade` NeurIPS 2026 Best Paper). |
-| **7. Self-Play, Bootstrapping & Self-Evaluators** | Self-Generated Data & Judges | Model generates its own on-policy solutions, puzzles, and judges (`AlphaZero`, `STaR`, `ReST-EM`, `Self-Rewarding LMs`, `Self-Taught Evaluators`, `Model Collapse`, `Voyager`, `Absolute Zero`, `R-Zero`). |
-| **8. Code, Harness & Algorithm Self-Modification** | Code-Space RSI (Frozen $\theta$) | Rewrites external programs, tools, and kernels directly—improving even with frozen weights (`Gödel Machine`, `FunSearch`, `ADAS`, `Darwin Gödel Machine`, `AlphaEvolve`, `SIM/CPE`). |
-| **9. Coupled Inner–Outer Co-Evolution** | Joint Outer + Weight Evolution | Co-optimizes outer search, consensus, self-edits, or verbal critiques directly with inner weight updates (`TTRL`, `TTT-Discover`, `Oak`, `SEAL`, `ParametricSkills`, `vSFT`, `Hope`). |
+| **7. Self-Play, Bootstrapping & Self-Evaluators** | Self-Generated Data & Judges | Model generates its own on-policy solutions, puzzles, and judges (Absolute Zero, R-Zero, self-generated judges and model collapse). |
+| **8. Code, Harness & Algorithm Self-Modification** | Code-Space RSI (Frozen $\theta$) | Rewrites external programs, tools, and kernels directly—improving even with frozen weights (FunSearch, DGM, AlphaEvolve, Dream-RSI, RRSI, SIM and Seed). |
+| **9. Coupled Inner–Outer Co-Evolution** | Joint Outer + Weight Evolution | Examines how test-time feedback changes model weights and how agents learn from experience (TTRL, TTT-Discover and Oak). |
 | **10. Method Selection & Bibliography** | Practical Reference | Problem-setting-to-method decision matrix and complete topical bibliography. |
 
 ---

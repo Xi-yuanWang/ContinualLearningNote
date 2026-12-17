@@ -11,8 +11,8 @@ Open the [HTML lecture](continual_learning_presentation.html) and press **T** fo
 | 25–45 | 6–7 | 32–33 | Explain how feature overlap affects earlier predictions. Compare updates for orthogonal and overlapping features. |
 | 45–60 | 8–9 | 64, 75 | Compare full sequence storage with fixed-size state. Identify the prediction error and write rate in the delta rule. |
 | 60–68 | 10 | 98 | Trace how a document becomes an adapter. Design a test that isolates the contribution of the adapter. |
-| 68–80 | 11–12 | 113, 123 | Identify who chooses the training data and who checks the results. Discuss how to detect shared errors in generation and evaluation. |
-| 80–90 | 13 | 139 | Choose a method under a specified memory budget. Describe the evidence needed to assess adaptation and retention separately. |
+| 68–80 | 11–12 | 114, 126 | Identify who chooses the training data and who checks the results. Discuss how to detect shared errors in generation and evaluation. |
+| 80–90 | 13 | 137 | Choose a method under a specified memory budget. Describe the evidence needed to assess adaptation and retention separately. |
 
 ## Section 1 · Regularization-Based Model
 
@@ -32,6 +32,10 @@ For EWC, expand the old loss around its local minimum. The gradient vanishes and
 Use full slides 39–43 for a 15-minute extension. Start by asking what a learned optimizer produces at each step. On slides 40–41, trace the gradient into an update and then trace a conditioning signal into generated weights. Ask which computation must repeat when only the query changes.
 
 On slide 42, separate the demonstrations used to generate an adapter from the queries used to evaluate it. On slide 43, compare each generated adapter with its corresponding baseline before looking at full multitask training. Ask what additional measurements would establish retention. Students should propose retesting earlier tasks after each update.
+
+## Outer-loop lecture
+
+Slides 112–136 include Shijia’s 40-minute lecture. Use the notes on each slide for the original Chinese script. The short classroom sequence uses the four designs on slide 114 and the discussion of self-evaluation on slide 126.
 
 ## Shorter option
 
